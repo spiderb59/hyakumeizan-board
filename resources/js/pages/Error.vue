@@ -1,0 +1,19 @@
+<script setup lang="ts">
+defineProps<{
+    error: {
+        status: number;
+        message: string;
+    };
+}>();
+</script>
+
+<template>
+    <div class="flex min-h-screen items-center justify-center bg-paper px-6 text-pine">
+        <main class="flex items-center gap-4 text-pine/70">
+            <span class="border-r border-pine/15 pr-4 text-lg font-medium text-pine">
+                {{ error.status }}
+            </span>
+            <p class="text-sm">{{ error.message }}</p>
+        </main>
+    </div>
+</template>
