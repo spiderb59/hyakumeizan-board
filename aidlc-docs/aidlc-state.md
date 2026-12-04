@@ -1,8 +1,8 @@
 # AI-DLC State — hyakumeizan-board
 
 - **Workflow:** AI-DLC Classic (v1.0.1)
-- **Current Phase:** CONSTRUCTION — Unit 0 (Walking Skeleton + Vue Spike + Scaffolding)
-- **Active Branch:** `unit/0-walking-skeleton-vue-spike`
+- **Current Phase:** CONSTRUCTION — Unit 1 (The 100-Mountain Dataset)
+- **Active Branch:** `unit/1-mountain-dataset`
 
 ## Stage Progress
 - [x] Setup: Environment check, public repo `spiderb59/hyakumeizan-board`, `intent-plan.md` seeded
@@ -13,4 +13,5 @@
 - [x] Inception: `components.md` & `decisions.md`
 - [x] Inception: `unit-of-work.md` & `inception-questions.md`
 - [x] **GATE 0:** Approved by Shital (4 Dec 2026) — Unit 0 unlocked
-- [ ] **CONSTRUCTION — Unit 0:** Walking Skeleton + Vue Spike + Docker/Makefile/CI/TDD
+- [x] **CONSTRUCTION — Unit 0:** Walking Skeleton + Vue Spike + Docker/Makefile/CI/TDD (PR #2 merged at `e5748ba`, tagged `unit-0-complete`)
+- [ ] **CONSTRUCTION — Unit 1:** The 100-Mountain Dataset

@@ -34,3 +34,8 @@
 
 ## 2026-12-04T23:02:35+09:00 — Gate 0 Approved & Unit 0 Unlocked
 - Shital approved Gate 0 and unlocked **Unit 0 — Walking Skeleton + Vue Spike** on branch `unit/0-walking-skeleton-vue-spike` with branch-safety rules (Rules 2.1–2.11).
+
+## 2026-12-04T23:45:29+09:00 — Unit 0 Completed & Unit 1 Unlocked
+- **Unit 0 Merged:** PR #2 (`unit/0-walking-skeleton-vue-spike`) merged into `main` at `e5748ba` (CI green: `go vet`, `golangci-lint`, `go test -race`, `vue-tsc`, `vp build`); tagged `unit-0-complete`.
+- **Vue Spike Verdict:** GO (`@inertiajs/vue3` + `@vitejs/plugin-vue` + Vite Plus + `go.laravel.com` verified end-to-end).
+- **Unit 1 Unlocked:** Starting **Unit 1 — The 100-Mountain Dataset** on branch `unit/1-mountain-dataset`.
