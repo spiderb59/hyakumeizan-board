@@ -1,55 +1,55 @@
 services:
-  postgres:
-    image: postgres:17-alpine
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: laravel
-    ports:
-      - "${PG_PORT:-5434}:5432"
-    volumes:
-      - hyakumeizan_pgdata:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
+    postgres:
+        image: postgres:17-alpine
+        environment:
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: postgres
+            POSTGRES_DB: laravel
+        ports:
+            - '${PG_PORT:-5434}:5432'
+        volumes:
+            - hyakumeizan_pgdata:/var/lib/postgresql/data
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready -U postgres']
+            interval: 5s
+            timeout: 5s
+            retries: 5
 
-  app:
-    build: .
-    profiles: ["full"]
-    depends_on:
-      postgres:
-        condition: service_healthy
-    environment:
-      APP_ENV: local
-      APP_DEBUG: "true"
-      DATABASE_URL: postgres://postgres:postgres@postgres:5432/laravel?sslmode=disable
-    ports:
-      - "8000:8000"
-    command: ["./server", "serve"]
+    app:
+        build: .
+        profiles: ['full']
+        depends_on:
+            postgres:
+                condition: service_healthy
+        environment:
+            APP_ENV: local
+            APP_DEBUG: 'true'
+            DATABASE_URL: postgres://postgres:postgres@postgres:5432/laravel?sslmode=disable
+        ports:
+            - '8000:8000'
+        command: ['./server', 'serve']
 
-  worker:
-    build: .
-    profiles: ["full"]
-    depends_on:
-      postgres:
-        condition: service_healthy
-    environment:
-      APP_ENV: local
-      DATABASE_URL: postgres://postgres:postgres@postgres:5432/laravel?sslmode=disable
-    command: ["./server", "queue:work"]
+    worker:
+        build: .
+        profiles: ['full']
+        depends_on:
+            postgres:
+                condition: service_healthy
+        environment:
+            APP_ENV: local
+            DATABASE_URL: postgres://postgres:postgres@postgres:5432/laravel?sslmode=disable
+        command: ['./server', 'queue:work']
 
-  scheduler:
-    build: .
-    profiles: ["full"]
-    depends_on:
-      postgres:
-        condition: service_healthy
-    environment:
-      APP_ENV: local
-      DATABASE_URL: postgres://postgres:postgres@postgres:5432/laravel?sslmode=disable
-    command: ["./server", "schedule:work"]
+    scheduler:
+        build: .
+        profiles: ['full']
+        depends_on:
+            postgres:
+                condition: service_healthy
+        environment:
+            APP_ENV: local
+            DATABASE_URL: postgres://postgres:postgres@postgres:5432/laravel?sslmode=disable
+        command: ['./server', 'schedule:work']
 
 volumes:
-  hyakumeizan_pgdata:
+    hyakumeizan_pgdata:

@@ -1,30 +1,30 @@
 {
-  "mcpServers": {
-    "gopls": {
-      "command": "gopls",
-      "args": ["mcp"]
-    },
-    "github": {
-      "serverUrl": "https://api.githubcopilot.com/mcp/"
-    },
-    "context7": {
-      "serverUrl": "https://mcp.context7.com/mcp"
-    },
-    "playwright": {
-      "command": "npx",
-      "args": ["-y", "@playwright/mcp@latest"]
-    },
-    "dbhub": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@bytebase/dbhub@latest",
-        "--transport",
-        "stdio",
-        "--readonly",
-        "--dsn",
-        "postgres://postgres:postgres@127.0.0.1:5434/laravel?sslmode=disable"
-      ]
+    "mcpServers": {
+        "gopls": {
+            "command": "gopls",
+            "args": ["mcp"]
+        },
+        "github": {
+            "serverUrl": "https://api.githubcopilot.com/mcp/"
+        },
+        "context7": {
+            "serverUrl": "https://mcp.context7.com/mcp"
+        },
+        "playwright": {
+            "command": "npx",
+            "args": ["-y", "@playwright/mcp@latest"]
+        },
+        "dbhub": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@bytebase/dbhub@latest",
+                "--transport",
+                "stdio",
+                "--readonly",
+                "--dsn",
+                "postgres://postgres:postgres@127.0.0.1:5434/laravel?sslmode=disable"
+            ]
+        }
     }
-  }
 }

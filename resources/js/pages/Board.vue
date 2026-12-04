@@ -32,9 +32,7 @@ defineProps<{
     <Head :title="title" />
     <main class="mx-auto min-h-screen max-w-5xl px-6 py-10">
         <header class="mb-8 border-b border-pine/15 pb-6">
-            <p class="text-xs font-medium tracking-widest text-vermillion uppercase">
-                Nihon Hyaku-meizan
-            </p>
+            <p class="text-xs font-medium tracking-widest text-vermillion uppercase">Nihon Hyaku-meizan</p>
             <h1 class="mt-1 font-serif text-3xl font-semibold tracking-tight text-pine">
                 {{ title }}
             </h1>
@@ -63,14 +61,18 @@ defineProps<{
                                 <div class="text-xs text-pine/60">{{ mountain.name_ja }}</div>
                             </td>
                             <td class="px-4 py-3 text-pine/80">{{ mountain.prefecture }}</td>
+                            <td class="px-4 py-3 text-right tabular-nums text-pine">{{ mountain.elevation_m }} m</td>
                             <td class="px-4 py-3 text-right tabular-nums text-pine">
-                                {{ mountain.elevation_m }} m
+                                {{
+                                    mountain.latest_snapshot ? `${mountain.latest_snapshot.temp_c.toFixed(1)} °C` : '—'
+                                }}
                             </td>
                             <td class="px-4 py-3 text-right tabular-nums text-pine">
-                                {{ mountain.latest_snapshot ? `${mountain.latest_snapshot.temp_c.toFixed(1)} °C` : '—' }}
-                            </td>
-                            <td class="px-4 py-3 text-right tabular-nums text-pine">
-                                {{ mountain.latest_snapshot ? `${mountain.latest_snapshot.wind_speed_ms.toFixed(1)} m/s` : '—' }}
+                                {{
+                                    mountain.latest_snapshot
+                                        ? `${mountain.latest_snapshot.wind_speed_ms.toFixed(1)} m/s`
+                                        : '—'
+                                }}
                             </td>
                             <td class="px-4 py-3 text-right tabular-nums text-pine">
                                 {{ mountain.latest_snapshot ? `${mountain.latest_snapshot.freezing_level_m} m` : '—' }}

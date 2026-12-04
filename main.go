@@ -1,3 +1,4 @@
+// Package main boots the Hyaku-meizan Board application.
 package main
 
 import (
