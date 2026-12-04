@@ -8,11 +8,12 @@ Normative engineering rules for this repository. See [AGENTS.md](AGENTS.md) for 
 3. **Google Go Style Guide**: applied selectively for naming, receivers, and clarity.
 4. **Uber Go Style Guide**: concrete patterns (compile-time interface checks, zero-value mutexes, slice/map copies at boundaries, channel size 0 or 1, functional options).
 
-## 2. CI Gates (Mandatory Before Merge)
-All of the following must pass:
+## 2. CI Gates (Mandatory Before Merge & Before Every Push)
+Run `make lint` and `make test` locally before every push — never rely on CI to catch lint or test failures:
 - `go vet ./...`
-- `golangci-lint run` (enforcing `govet`, `staticcheck`, `errcheck`, `gosimple`, `unused`, `revive`)
+- `golangci-lint run` (enforcing `govet`, `staticcheck`, `errcheck`, `unused`, `revive`, including package comments on all packages)
 - `go test -race ./...`
+- `npm run types:check` and `npm run check`
 
 ## 3. Errors
 - Return errors; **never `panic`** in service or handler code.

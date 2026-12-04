@@ -1,3 +1,4 @@
+// Package bootstrap wires application options, routes, and services.
 package bootstrap
 
 import (
@@ -21,6 +22,7 @@ import (
 	"app/services"
 )
 
+// Options configures the Laravel for Go application.
 func Options() laravel.Options {
 	return laravel.Options{
 		Routes: laravel.Routes{
@@ -29,7 +31,7 @@ func Options() laravel.Options {
 			Channels: routes.Channels,
 			Health:   "/up",
 		},
-		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
+		Middleware: func(m *laravel.Middleware, _ *config.Config) {
 			m.Web.Append(auth.Session[models.User]{})
 
 			m.Web.Append(inertia.Middleware{
