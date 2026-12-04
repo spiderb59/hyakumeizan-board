@@ -1,3 +1,4 @@
+// Package commands defines console commands and scheduled tasks.
 package commands
 
 import laravel "go.laravel.com"

@@ -1,3 +1,4 @@
+// Package listeners handles application domain events.
 package listeners
 
 import (

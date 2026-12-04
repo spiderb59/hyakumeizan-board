@@ -1,3 +1,4 @@
+// Package board serves the public Hyaku-meizan conditions board.
 package board
 
 import (

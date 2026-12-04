@@ -1,3 +1,4 @@
+// Package services defines application-wide dependency injection.
 package services
 
 import (

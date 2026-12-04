@@ -1,3 +1,4 @@
+// Package routes defines web, API, and broadcast routes.
 package routes
 
 import (

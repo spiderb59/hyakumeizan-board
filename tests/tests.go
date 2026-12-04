@@ -1,3 +1,4 @@
+// Package tests provides feature-test helpers and golden-fixture loaders.
 package tests
 
 import (

@@ -1,3 +1,4 @@
+// Package seeders populates initial and demo database records.
 package seeders
 
 import (

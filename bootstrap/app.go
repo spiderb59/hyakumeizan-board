@@ -1,3 +1,4 @@
+// Package bootstrap wires application options, routes, and services.
 package bootstrap
 
 import (
