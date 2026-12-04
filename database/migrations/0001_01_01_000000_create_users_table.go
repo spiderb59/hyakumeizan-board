@@ -1,3 +1,4 @@
+// Package migrations defines forward-only database schema migrations.
 package migrations
 
 import (

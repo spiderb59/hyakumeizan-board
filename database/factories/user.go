@@ -1,3 +1,4 @@
+// Package factories defines model factories for tests and seeding.
 package factories
 
 import (

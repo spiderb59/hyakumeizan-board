@@ -1,3 +1,4 @@
+// Package models defines database models and relationships.
 package models
 
 import "time"
