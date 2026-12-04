@@ -1,8 +1,8 @@
 # AI-DLC State — hyakumeizan-board
 
 - **Workflow:** AI-DLC Classic (v1.0.1)
-- **Current Phase:** INCEPTION (Completed — Awaiting Gate Approval)
-- **Next Phase:** CONSTRUCTION — Unit 0 (Walking Skeleton + Vue Spike + Scaffolding) — **BLOCKED ON APPROVAL**
+- **Current Phase:** CONSTRUCTION — Unit 0 (Walking Skeleton + Vue Spike + Scaffolding)
+- **Active Branch:** `unit/0-walking-skeleton-vue-spike`
 
 ## Stage Progress
 - [x] Setup: Environment check, public repo `spiderb59/hyakumeizan-board`, `intent-plan.md` seeded
@@ -12,4 +12,5 @@
 - [x] Inception: `stories.md`
 - [x] Inception: `components.md` & `decisions.md`
 - [x] Inception: `unit-of-work.md` & `inception-questions.md`
-- [ ] **GATE:** Shital approval of Inception artifacts + answers to `inception-questions.md`
+- [x] **GATE 0:** Approved by Shital (4 Dec 2026) — Unit 0 unlocked
+- [ ] **CONSTRUCTION — Unit 0:** Walking Skeleton + Vue Spike + Docker/Makefile/CI/TDD

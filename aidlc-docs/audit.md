@@ -31,3 +31,6 @@
 - **Q3 (A):** Weekend-scoring rule includes hard vetoes (thunderstorm or wind >= 20 m/s caps at `Poor`) + additive penalties.
 - **Q4 (A):** `make seed` will include a recorded golden `ForecastSnapshot` batch (stale-labelled until `make refresh`).
 - **Status:** Awaiting explicit Gate 0 approval from Shital to begin **Unit 0 — Walking Skeleton + Vue Spike**.
+
+## 2026-12-04T23:02:35+09:00 — Gate 0 Approved & Unit 0 Unlocked
+- Shital approved Gate 0 and unlocked **Unit 0 — Walking Skeleton + Vue Spike** on branch `unit/0-walking-skeleton-vue-spike` with branch-safety rules (Rules 2.1–2.11).
