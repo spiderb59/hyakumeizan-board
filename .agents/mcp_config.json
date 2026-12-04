@@ -23,7 +23,7 @@
         "stdio",
         "--readonly",
         "--dsn",
-        "postgres://postgres:postgres@127.0.0.1:5432/laravel?sslmode=disable"
+        "postgres://postgres:postgres@127.0.0.1:5433/laravel?sslmode=disable"
       ]
     }
   }

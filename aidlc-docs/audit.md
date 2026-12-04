@@ -24,3 +24,10 @@
 ## 2026-12-04T22:54:00+09:00 — Inception Artifacts & Approval Gate
 - Produced `aidlc-docs/inception/requirements.md`, `stories.md`, `components.md`, `decisions.md`, `unit-of-work.md`, `inception-questions.md`, and `aidlc-docs/aidlc-state.md`.
 - **Status:** Stopped at Inception Approval Gate. No Construction (Unit 0) or application code written.
+
+## 2026-12-04T22:58:24+09:00 — Inception Questions Answered
+- **Q1 (A):** Locked display title **Hyaku-meizan Board**.
+- **Q2 (B):** Docker Postgres host port set to `5433` (updated `.agents/mcp_config.json` DBHub DSN to `127.0.0.1:5433`; `.env.example` and `docker-compose.yml` will use `5433` in Unit 0).
+- **Q3 (A):** Weekend-scoring rule includes hard vetoes (thunderstorm or wind >= 20 m/s caps at `Poor`) + additive penalties.
+- **Q4 (A):** `make seed` will include a recorded golden `ForecastSnapshot` batch (stale-labelled until `make refresh`).
+- **Status:** Awaiting explicit Gate 0 approval from Shital to begin **Unit 0 — Walking Skeleton + Vue Spike**.
