@@ -7,6 +7,7 @@ import (
 	"go.laravel.com/auth"
 )
 
+// User represents an authenticated application user.
 type User struct {
 	ID              int64      `json:"id"`
 	Name            string     `json:"name"`
@@ -18,6 +19,7 @@ type User struct {
 	UpdatedAt       time.Time  `json:"updated_at"`
 }
 
+// CurrentUser returns the authenticated User from ctx, or nil.
 func CurrentUser(ctx context.Context) *User {
 	return auth.User[User](ctx)
 }

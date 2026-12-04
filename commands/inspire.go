@@ -10,10 +10,14 @@ import (
 // Inspire prints an inspiring quote.
 type Inspire struct{}
 
-func (*Inspire) Name() string        { return "inspire" }
+// Name returns the console command name.
+func (*Inspire) Name() string { return "inspire" }
+
+// Description returns the console command description.
 func (*Inspire) Description() string { return "Display an inspiring quote" }
 
-func (*Inspire) Run(ctx context.Context, c *console.Console) error {
+// Run executes the inspire command.
+func (*Inspire) Run(_ context.Context, c *console.Console) error {
 	c.Line(inspiring.Quote())
 
 	return nil

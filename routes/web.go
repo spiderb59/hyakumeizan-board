@@ -11,7 +11,7 @@ import (
 )
 
 // Web registers web routes for the Hyaku-meizan Board.
-func Web(route *routing.Router, cfg *config.Config) {
+func Web(route *routing.Router, _ *config.Config) {
 	route.Get("/", board.Index)
 
 	route.Fallback(func(*web.Request) *web.Response {

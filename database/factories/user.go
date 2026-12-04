@@ -6,6 +6,7 @@ import (
 	"app/models"
 )
 
+// User defines the factory for User models.
 var User = factory.New(func(fake *factory.Faker) models.User {
 	return models.User{
 		Name:            fake.Name(),
@@ -15,6 +16,7 @@ var User = factory.New(func(fake *factory.Faker) models.User {
 	}
 })
 
+// Unverified clears the email verification timestamp on a generated User.
 func Unverified(_ *factory.Faker, user *models.User) {
 	user.EmailVerifiedAt = nil
 }

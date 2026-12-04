@@ -8,6 +8,7 @@ import (
 	"app/bootstrap"
 )
 
+// New creates a test client configured with RefreshDatabase and memory stores.
 func New(t testing.TB, with ...laraveltest.Option) *laraveltest.Client {
 	with = append([]laraveltest.Option{
 		laraveltest.Env(map[string]string{
