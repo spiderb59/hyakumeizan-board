@@ -6,7 +6,6 @@ import (
 	"testing"
 	"time"
 
-	"go.laravel.com/laraveltest"
 	"go.laravel.com/model"
 	"go.laravel.com/queuetest"
 
@@ -46,16 +45,15 @@ func TestWeatherRefreshDispatchesRegionBatchJobs(t *testing.T) {
 	}
 
 	queued := queuetest.New(client)
-	client.Command("weather:refresh").AssertOK()
-	queued.AssertPushed(jobs.RefreshRegionBatch{}, 2)
+	client.Command("weather:refresh").AssertSuccessful()
+	queued.AssertPushedTimes[jobs.RefreshRegionBatch](2)
 }
 
 func TestRefreshRegionBatchPersistsAndPreservesPriorOnFailure(t *testing.T) {
 	fake := &fakeOpenMeteoClient{}
-	client := tests.New(t, laraveltest.WithServices(func(s *services.Services) {
-		s.OpenMeteo = fake
-	}))
+	client := tests.New(t)
 	ctx := client.Context()
+	services.From(ctx).OpenMeteo = fake
 
 	m := models.Mountain{
 		NameEN: "Odaigahara", NameJA: "大台ヶ原山", Reading: "おおだいがはらやま",
@@ -81,7 +79,7 @@ func TestRefreshRegionBatchPersistsAndPreservesPriorOnFailure(t *testing.T) {
 	}
 
 	var got []models.ForecastSnapshot
-	got, err := model.Query[models.ForecastSnapshot]().Where("mountain_id", m.ID).Get(ctx)
+	got, err := model.Query[models.ForecastSnapshot]().Where("mountain_id", "=", m.ID).Get(ctx)
 	if err != nil {
 		t.Fatalf("query snapshots: %v", err)
 	}
