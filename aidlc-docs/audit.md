@@ -1,0 +1,26 @@
+# AI-DLC Audit Trail — hyakumeizan-board
+
+## 2026-12-04T22:31:44+09:00 — Project Kickoff & Setup
+- **User Request:** Kickoff `hyakumeizan-board` (Laravel for Go + Vue 3 via Inertia + PostgreSQL + Docker + Makefile + TDD), run Setup + AIDLC Classic Inception, and stop at the approval gate.
+- **Environment Check:**
+  - `go version go1.27.0 darwin/arm64` (>= 1.27 verified)
+  - `node v26.5.0`, `git 2.54.0`, `docker 29.6.1`
+  - Installed `Laravel CLI 0.5.0` to `~/.laravel/bin/laravel`
+- **Repository:** Public repo `https://github.com/spiderb59/hyakumeizan-board` created under `spiderb59`; `~/Downloads/PLAN.md` copied to `aidlc-docs/inception/intent-plan.md`; committed (`chore: seed project intent`) and pushed to `main`.
+
+## 2026-12-04T22:49:00+09:00 — Application Scaffold & Verification
+- Scaffolded Laravel for Go (`laravel new app --go` in temp dir, moved to repo root preserving `.git` and `aidlc-docs/`).
+- Verified all 8 bundled skills in `.agents/skills/` and root `AGENTS.md`.
+- Verification: `go build ./...` (pass), `go vet ./...` (pass), `npm run types:check` (pass); `go test ./...` failed only on `tests/feature` DB connection (`127.0.0.1:5432` — Postgres/Docker is Unit 0).
+- Committed (`chore: scaffold laravel go application`) and pushed to `main`.
+
+## 2026-12-04T22:53:00+09:00 — Orchestration Wiring & Standards
+- Installed `gopls` (`golang.org/x/tools/gopls@latest`).
+- Installed AIDLC classic (`v1.0.1` tag of `awslabs/aidlc-workflows`) into `.aidlc/aidlc-rules/` and `.agents/rules/ai-dlc.md`.
+- Wrote `.agents/mcp_config.json` (`gopls`, `github`, `context7`, `playwright`, `dbhub` read-only).
+- Installed adopted skills into `.agents/skills/`: `vue`, `pinia`, `vitest` (`antfu/skills`), `golang` (`saisudhir14/claude-skills`), `golang-patterns` (`Lukk17/agent-standards`).
+- Created `CODING_STANDARDS.md` and appended `PROJECT` section to `AGENTS.md`.
+
+## 2026-12-04T22:54:00+09:00 — Inception Artifacts & Approval Gate
+- Produced `aidlc-docs/inception/requirements.md`, `stories.md`, `components.md`, `decisions.md`, `unit-of-work.md`, `inception-questions.md`, and `aidlc-docs/aidlc-state.md`.
+- **Status:** Stopped at Inception Approval Gate. No Construction (Unit 0) or application code written.

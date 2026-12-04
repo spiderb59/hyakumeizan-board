@@ -46,3 +46,21 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `testing-laravel-go-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
 - `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
 - `upgrading-laravel-go` — Upgrading `go.laravel.com` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.
+
+## PROJECT — Hyaku-meizan Board
+
+- **What this app is**: A conditions board for all 100 Famous Mountains of Japan (Nihon Hyaku-meizan) — live summit weather via Open-Meteo (free tier, elevation-aware `jma_seamless`), a transparent "good this weekend?" score, curated season/closure windows, a personal climb log (quest layer), and a small authenticated admin panel. Local-only practice/portfolio project (not hosted, zero paid APIs).
+- **Engineering standards**: Follow [CODING_STANDARDS.md](CODING_STANDARDS.md) in all code and tests.
+- **AIDLC workflow**: Controlled by `.agents/rules/ai-dlc.md` and `.aidlc/aidlc-rules/aws-aidlc-rules/core-workflow.md` (classic v1). All plans, decisions, questions, and approvals are logged under `aidlc-docs/` with `aidlc-docs/audit.md` maintained at every stage.
+- **Gate rule**: **No construction or new Unit of Work begins without Shital's explicit gate approval.**
+- **Skill authority order** (highest to lowest):
+  1. Bundled Laravel for Go skills (`writing-laravel-go-apps`, `database-and-models`, `validation-and-input`, `auth-and-authorization`, `queues-and-workflows`, `testing-laravel-go-apps`, `upgrading-laravel-go`) and the installed module's Markdown docs.
+  2. Adopted language & frontend skills (`golang`, `golang-patterns`, `vue`, `pinia`, `vitest`). **Note**: `vue` supersedes the bundled `inertia-frontend` (React) skill for this project once the Unit 0 Vue spike passes.
+  3. Project overlays and [CODING_STANDARDS.md](CODING_STANDARDS.md).
+- **Verification commands (from Unit 0 onward)**:
+  - `make up` / `make down` — Docker Compose local stack (app, Postgres, worker, scheduler)
+  - `make dev` — local development runner (`laravel dev`)
+  - `make test` — full test suite including `go test -race ./...`
+  - `make lint` — `golangci-lint run` (`govet`, `staticcheck`, `errcheck`, `gosimple`, `unused`, `revive`)
+  - `make fmt` — `gofmt` / `goimports` + frontend formatting
+  - `make migrate` / `make seed` / `make refresh` — database migrations, seeders, and manual weather pull

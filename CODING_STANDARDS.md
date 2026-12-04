@@ -1,0 +1,49 @@
+# Coding Standards — hyakumeizan-board
+
+Normative engineering rules for this repository. See [AGENTS.md](AGENTS.md) for project layout and skill precedence.
+
+## 1. Go Canon (Priority Order)
+1. **Tool-enforced**: `gofmt` and `goimports` (stdlib / external / internal grouping) on all Go files.
+2. **Go team**: *Effective Go* and *Go Code Review Comments* as the idiom base.
+3. **Google Go Style Guide**: applied selectively for naming, receivers, and clarity.
+4. **Uber Go Style Guide**: concrete patterns (compile-time interface checks, zero-value mutexes, slice/map copies at boundaries, channel size 0 or 1, functional options).
+
+## 2. CI Gates (Mandatory Before Merge)
+All of the following must pass:
+- `go vet ./...`
+- `golangci-lint run` (enforcing `govet`, `staticcheck`, `errcheck`, `gosimple`, `unused`, `revive`)
+- `go test -race ./...`
+
+## 3. Errors
+- Return errors; **never `panic`** in service or handler code.
+- Wrap errors with `%w` when callers inspect via `errors.Is` / `errors.As`.
+- Error strings are lowercase and unpunctuated.
+- Log an error **once** at the boundary (HTTP handler, job runner, CLI command), never at every intermediate layer.
+
+## 4. Context & Concurrency
+- `ctx context.Context` is always the first parameter; never store `context.Context` in structs.
+- Propagate cancellation; every spawned goroutine must have a documented exit tied to `ctx.Done()`.
+- Use `golang.org/x/sync/errgroup` (with context) for bounded fan-out (e.g., batched Open-Meteo fetches).
+
+## 5. Testing & TDD
+- **TDD**: commit the failing test first (`red -> green -> refactor`) in every Construction unit.
+- Prefer table-driven tests with `t.Run` and `t.Helper()`.
+- Use **hand-written fakes** and subsystem fakes (`queuetest.New`, etc.) rather than mock-generation frameworks.
+- Never call live external APIs (e.g., Open-Meteo) in tests; use recorded golden fixtures.
+- Write Go fuzz tests (`func Fuzz...`) for the Open-Meteo response parser and the weekend-scoring function.
+
+## 6. Project Layout
+- Follow the Laravel for Go layout (`bootstrap/`, `routes/`, `handlers/`, `models/`, `services/`, `commands/`, `jobs/`, `events/`, `listeners/`, `database/`, `tests/`).
+- **Never** import `golang-standards/project-layout` conventions (no `/pkg`, no speculative abstraction layers).
+
+## 7. Comments & Documentation by Code
+- **Short comments only**: one line explaining *why*, never *what*. Anything longer belongs in an ADR under `aidlc-docs/` or should be rewritten as clearer code.
+- **No commented-out code**, ever.
+- Write `godoc` comments on all exported symbols; generate API docs from code annotations; record architectural decisions as ADRs in `aidlc-docs/`.
+
+## 8. Defensive & Laravel for Go Rules
+- **Absent-input guard**: an action must **never** sync or delete a relation based on input that may be absent (e.g., omitted optional fields in PATCH/update payloads).
+- **Eager loading only**: load relations explicitly with `With(...)`; never rely on lazy loading.
+- **Explicit DI**: wire dependencies in `services.New` and resolve via `services.From(ctx)`.
+- **Typed input**: use typed validation structs (`r.Validate`, `r.Query`) and `validation.For` rules.
+- **Background work**: register jobs, listeners, and scheduled tasks in `commands/` and `jobs/` per the bundled framework skills.
