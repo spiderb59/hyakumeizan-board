@@ -3,6 +3,8 @@ package seeders
 
 import (
 	"context"
+	_ "embed"
+	"encoding/json"
 	"time"
 
 	laravel "go.laravel.com"
@@ -11,6 +13,9 @@ import (
 	"app/database/factories"
 	"app/models"
 )
+
+//go:embed mountains.json
+var mountainsJSON []byte
 
 // All lists the registered database seeders.
 var All = []laravel.Seeder{
@@ -25,23 +30,29 @@ func database(ctx context.Context) error {
 		return err
 	}
 
-	mountain := models.Mountain{
-		NameEN:     "Odaigahara",
-		NameJA:     "大台ヶ原山",
-		Reading:    "おおだいがはらやま",
-		ElevationM: 1695,
-		Lat:        34.1833,
-		Lon:        136.1000,
-		Prefecture: "Nara / Mie",
-		Range:      "Kii Mountains",
-		Region:     "Kansai",
-	}
-	if err := model.Create(ctx, &mountain); err != nil {
+	var rows []models.Mountain
+	if err := json.Unmarshal(mountainsJSON, &rows); err != nil {
 		return err
 	}
 
+	var odaigaharaID int64
+	for i := range rows {
+		m := rows[i]
+		m.ID = 0 // let Postgres assign/keep sequence cleanly on fresh DB
+		if err := model.Create(ctx, &m); err != nil {
+			return err
+		}
+		if m.NameEN == "Odaigahara" {
+			odaigaharaID = m.ID
+		}
+	}
+
+	if odaigaharaID == 0 {
+		return nil
+	}
+
 	snapshot := models.ForecastSnapshot{
-		MountainID:     mountain.ID,
+		MountainID:     odaigaharaID,
 		FetchedAt:      time.Now().UTC(),
 		TempC:          4.2,
 		WindSpeedMS:    8.5,
