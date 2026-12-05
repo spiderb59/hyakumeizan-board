@@ -67,3 +67,7 @@
 ## 2026-12-05T10:16:59+09:00 — Unit 4 Merged & Unit 5 Unlocked
 - **Unit 4 Merged:** PR #8 (`unit/4-board-ui-and-api`) merged into `main` at `34e1deb`; tagged `unit-4-complete`.
 - **Unit 5 Unlocked:** Starting **Unit 5 — Quest Layer** on branch `unit/5-quest-layer`.
+
+## 2026-12-05T10:28:26+09:00 — Unit 5 Merged & Unit 6 Unlocked
+- **Unit 5 Merged:** PR #9 (`unit/5-quest-layer`) merged into `main` at `36aef2f`; tagged `unit-5-complete`.
+- **Unit 6 Unlocked:** Starting **Unit 6 — Admin Panel (incl. Embedded Docs Viewer)** on branch `unit/6-admin-panel`.
