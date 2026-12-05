@@ -9,6 +9,7 @@ import (
 
 	"go.laravel.com/cache"
 	"go.laravel.com/model"
+	"go.laravel.com/tracing"
 
 	"app/models"
 	"app/services/scoring"
@@ -84,6 +85,9 @@ type ScoreDTO struct {
 
 // LoadPayload returns the cached 100-mountain board payload, building and caching it on miss.
 func LoadPayload(ctx context.Context) (Payload, error) {
+	ctx, span := tracing.Start(ctx, "board.LoadPayload")
+	defer span.End()
+
 	if cached, ok, err := cache.Get[Payload](ctx, cacheKey); err == nil && ok {
 		return cached, nil
 	}
@@ -129,6 +133,9 @@ func LoadPayload(ctx context.Context) (Payload, error) {
 
 // LoadMountainDetail loads a single mountain with full season window, snapshot, and score.
 func LoadMountainDetail(ctx context.Context, id int64) (MountainDTO, error) {
+	ctx, span := tracing.Start(ctx, "board.LoadMountainDetail", "mountain.id", id)
+	defer span.End()
+
 	m, err := model.Query[models.Mountain]().
 		With("latest_snapshot", "season_window", "weekend_score", "climb").
 		Where("id", "=", id).

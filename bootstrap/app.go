@@ -8,6 +8,7 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/db/postgres"
 	"go.laravel.com/inertia"
+	"go.laravel.com/middleware"
 	"go.laravel.com/web"
 
 	"app/commands"
@@ -38,6 +39,8 @@ func Options() laravel.Options {
 				Share:     share,
 				ErrorPage: "Error",
 			})
+
+			m.API.Append(middleware.ThrottlePerMinute(60))
 		},
 		Views: resources.Views,
 
