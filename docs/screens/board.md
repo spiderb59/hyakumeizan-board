@@ -1,6 +1,6 @@
 # Screen Design — Public Board (`GET /`)
 
-**Status:** Implemented in **Unit 4** (`resources/js/pages/Board.vue`). Quest links per climbed row (`✓`) are `PLANNED` (Unit 5).
+**Status:** Implemented in **Units 4–5** (`resources/js/pages/Board.vue`).
 
 ## 1. Purpose
 Single public page listing all 100 Nihon Hyaku-meizan peaks with live summit weather, a transparent weekend signal, curated season status, and personal climb quest progress.
