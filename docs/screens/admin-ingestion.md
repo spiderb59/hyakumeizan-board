@@ -1,16 +1,16 @@
-# Screen Design — Admin Ingestion (`PLANNED — Unit 6`)
+# Screen Design — Admin Ingestion
 
-**Status:** `PLANNED` (not yet implemented).
+**Status:** Implemented in **Unit 6** (`resources/js/pages/Admin/Ingestion.vue`).
 
 ## 1. Purpose
 Inspect Open-Meteo ingestion health per region batch and trigger a manual refresh on demand.
 
-## 2. Planned Layout & Components
-- `resources/js/pages/Admin/Ingestion.vue`: per-region table showing last `fetched_at`, snapshot count, stale indicator (> 3h), and a `"Refresh now"` action button.
+## 2. Visual Design Language (`CODING_STANDARDS.md` §10)
+- Flat `bg-white border-sand` region status table inside `AdminLayout.vue`; `IBM Plex Mono` counts/timestamps, `pine` Fresh chip, `vermillion` Stale chip.
 
 ## 3. Data & Interactions
-- Reads latest `forecast_snapshots` grouped by `mountains.region`.
-- `"Refresh now"` (`POST /admin/ingestion/refresh`) dispatches `jobs.RefreshRegionBatch` onto the queue (same path as `weather:refresh`).
+- `GET /admin/ingestion` (`IndexIngestion` — groups `mountains` + `latest_snapshot` by `region`).
+- `POST /admin/ingestion/refresh` (`TriggerRefresh` — dispatches `jobs.RefreshRegionBatch` per distinct region).
 
 ## 4. States
-- **Healthy / Stale Warning / Refresh Queued Flash / Error**.
+- **Fresh / Stale (`> 3h`) / Refresh Queued Flash**.
