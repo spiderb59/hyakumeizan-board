@@ -54,3 +54,7 @@
 - **Unit 2 Tagged:** `unit-2-complete` tagged at merge commit `63f3449`.
 - **Design Docs Merged:** PR #5 (`docs/design-docs-foundation`) merged into `main` at `eb43d63`.
 - **Unit 3 Unlocked:** Starting **Unit 3 — Weekend Scoring + Season Curation** on branch `unit/3-weekend-scoring`.
+
+## 2026-12-05T09:17:36+09:00 — Design Language Rule (Shital's Direction)
+- **Unit 3 Merged:** PR #6 (`unit/3-weekend-scoring`) merged into `main` at `20f83b9` (prior to this branch).
+- **Visual Design Language Rule:** Added `CODING_STANDARDS.md` §10, updated `.agents/rules/design-docs.md`, and created `.agents/skills/board-frontend/SKILL.md` locking Travel & Transit tokens (`paper`, `ink`, `pine`, `moss`, `vermillion`, `sand`, `deep`), `Fraunces` + `Plus Jakarta Sans` + `IBM Plex Mono`, zero gradients/AI-slop, and Unit 4 screenshot gate.

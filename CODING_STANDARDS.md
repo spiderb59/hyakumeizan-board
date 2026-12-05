@@ -57,3 +57,14 @@ Run `make lint` and `make test` locally before every push — never rely on CI t
   - Shape change -> `docs/architecture/system-architecture.md` updated.
   - PR description must list the `docs/` files changed (or state `"no docs impact"` and why).
 - Keep docs concise and factual (short sections, tables for schema, no prose padding). A doc that describes yesterday's schema is worse than no doc.
+
+## 10. Visual Design Language (No Generic AI Look)
+- **Palette only**: colours come exclusively from the Travel & Transit tokens locked at Gate 0:
+  - `paper` `#F6F2EA`, `ink` `#1C2321`, `pine` `#2F4A3C`, `moss` `#71835C`, `vermillion` `#D9481C`, `sand` `#E4DCC6`, `deep` `#131C17`.
+  - Status colours are semantic uses of these tokens (`Good` = `pine`/`moss` family, `Poor` = `vermillion` family, `Mixed` = `sand`/`ink` family) — never introduce new hues ad hoc.
+- **No gradients, ever**: no purple, no blue-purple, no sunset blends, no gradient text, no gradient buttons, no mesh backgrounds. Flat surfaces and crisp borders carry the design.
+- **No AI-slop furniture**: no glassmorphism, no glow shadows, no floating blurred blobs, no generic hero-with-gradient-CTA layout. This is a data tool: a dense, honest table with typography doing the work.
+- **Typography**: `Fraunces` for display/headings, `Plus Jakarta Sans` for UI/body, `IBM Plex Mono` for data/numbers (with `Noto Sans JP` fallback for Japanese peak names). No default Tailwind font stack, no Inter-by-accident.
+- **Imagery**: none needed for the board; if imagery appears, it is real photography (Shital's) or the line-drawn Fuji brand mark — never stock, never AI-generated.
+- **Conflict rule**: if a component library or example conflicts with this language, **the language wins and the example is adapted**.
+- **Screen-design & PR gates**: every screen-design doc in `docs/screens/` must state how the screen applies this language; Unit 4's PR must include desktop + mobile screenshots of the board for design review at the gate.
