@@ -43,3 +43,9 @@
 ## 2026-12-05T08:45:37+09:00 — Unit 1 Completed
 - **Unit 1 Merged:** PR #3 (`unit/1-mountain-dataset`) merged into `main` at `0219149` (100 validated Hyaku-meizan peaks in `database/seeders/mountains.json` + seeder + dataset integrity tests); tagged `unit-1-complete`.
 - **Status:** Awaiting Shital's approval to unlock **Unit 2 — Weather Ingestion (Open-Meteo)**.
+
+## 2026-12-05T09:03:28+09:00 — Design Documents Standing Rule & Admin Docs Viewer Scope Change
+- **Source:** Shital (2026-12-05) on branch `docs/design-docs-foundation` (after Unit 2 merged to `main` at `63f3449`).
+- **Standing Rule:** Installed `.agents/rules/design-docs.md`, updated `CODING_STANDARDS.md` (§9 Definition of Done), and added pointer in `AGENTS.md`.
+- **Backfill:** Created `docs/README.md`, `docs/architecture/system-architecture.md`, `docs/database/database-design.md`, `docs/api/board-api.md`, `docs/screens/board.md`, and planned screen stubs (`admin-login.md`, `admin-season-windows.md`, `admin-climbs.md`, `admin-ingestion.md`, `admin-docs.md`).
+- **Scope Change:** Updated `unit-of-work.md` (Unit 6) and added **ADR-007** in `decisions.md` for the embedded, server-rendered, read-only Admin Docs Viewer.

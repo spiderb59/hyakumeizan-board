@@ -35,3 +35,9 @@
 - **Context:** Open-Meteo's free tier is non-commercial only. This project is an unhosted, non-commercial portfolio repository.
 - **Decision:** Use Open-Meteo free tier (`jma_seamless`) with CC BY 4.0 attribution in README and footer, and golden fixtures in tests.
 - **Consequences:** If ever hosted/monetised in the future, upgrading to an Open-Meteo paid plan is required (documented as a tripwire in README).
+
+## ADR-007: Living Design Docs in `docs/` & Embedded Read-Only Admin Docs Viewer
+- **Status:** Accepted (2026-12-05, Shital)
+- **Context:** The codebase needs living architecture, database, screen, and API design docs (matching Travel & Transit's discipline) rather than relying solely on AIDLC stage artifacts.
+- **Decision:** Design docs live in `docs/` (`architecture/`, `database/`, `screens/`, `api/`, `README.md`), are a **per-unit Definition of Done** in `CODING_STANDARDS.md`, and are embedded into the Go binary at build time (`//go:embed`) to be rendered read-only inside Unit 6's `/admin/docs` viewer (server-side markdown rendering, navigable by category).
+- **Consequences:** Every unit PR must include its `docs/` delta; docs are never edited from the admin UI and always match the running binary's code.
