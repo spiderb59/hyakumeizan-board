@@ -29,8 +29,39 @@ defineProps<{
                 <tr v-for="m in mountains" :key="m.id" class="hover:bg-paper/60">
                     <td class="px-3.5 py-2.5 font-mono text-xs text-ink/50 tabular-nums">{{ m.id }}</td>
                     <td class="px-3.5 py-2.5">
-                        <div class="font-medium text-ink">{{ m.name_en }}</div>
-                        <div class="text-xs text-ink/60">{{ m.name_ja }} · {{ m.reading }}</div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-medium text-ink">{{ m.name_en }}</span>
+                            <span
+                                v-if="m.climb"
+                                class="inline-flex items-center rounded border border-pine/30 bg-pine/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-pine"
+                                :title="`Climbed ${m.climb.climbed_at}`"
+                            >
+                                Climbed
+                            </span>
+                        </div>
+                        <div class="text-xs text-ink/60">
+                            {{ m.name_ja }} · {{ m.reading }}
+                            <template v-if="m.climb">
+                                <a
+                                    v-if="m.climb.spot_guide_url"
+                                    :href="m.climb.spot_guide_url"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="ml-1.5 text-pine underline decoration-sand underline-offset-2 hover:text-vermillion"
+                                >
+                                    Guide
+                                </a>
+                                <a
+                                    v-if="m.climb.video_url"
+                                    :href="m.climb.video_url"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="ml-1.5 text-pine underline decoration-sand underline-offset-2 hover:text-vermillion"
+                                >
+                                    Video
+                                </a>
+                            </template>
+                        </div>
                     </td>
                     <td class="px-3.5 py-2.5 text-xs text-ink/80">
                         <div>{{ m.prefecture }}</div>

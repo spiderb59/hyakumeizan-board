@@ -1,7 +1,7 @@
 # Database Design — Hyaku-meizan Board
 
 **Engine:** PostgreSQL 17 (`DATABASE_URL` on host port `5434` in local Docker Compose).  
-**Status:** Synced with `database/migrations/` through **Unit 3**. Planned tables are marked `PLANNED`.
+**Status:** Synced with `database/migrations/` through **Unit 5**.
 
 ---
 
@@ -121,7 +121,20 @@ Computed transparent weekend signal per snapshot (`2026_12_05_000003_create_week
 
 ---
 
-## 2. Planned Tables (`PLANNED`)
+### `climbs`
+Personal Hyaku-meizan quest log (`2026_12_05_000004_create_climbs_table.go`).
 
-### `climbs` (`PLANNED — Unit 5`)
-- Personal quest log: `id`, `mountain_id` (FK), `climbed_at` (date), `spot_guide_url` (varchar), `video_url` (varchar), `notes` (text), timestamps.
+| Column | Type | Constraints / Default | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `bigint` | PK, auto-increment | |
+| `mountain_id` | `bigint` | UNIQUE FK -> `mountains.id` (`CASCADE`), NOT NULL | 1:1 with `mountains` |
+| `climbed_at` | `date` | NOT NULL | Ascent date |
+| `spot_guide_url` | `varchar` | NOT NULL, default `''` | Travel & Transit spot guide link |
+| `video_url` | `varchar` | NOT NULL, default `''` | YouTube / video link |
+| `notes` | `text` | NOT NULL, default `''` | Personal climb notes |
+| `created_at`, `updated_at` | `timestamp` | NOT NULL | |
+
+- **Relations:** `belongs_to` `mountain`.
+- **Invariants:** Seeded with Mountain #1 (`Odaigahara`).
+
+*(All planned v1 tables are now implemented.)*

@@ -16,6 +16,13 @@ export interface ScoreDTO {
     reasons: string[];
 }
 
+export interface ClimbDTO {
+    climbed_at: string;
+    spot_guide_url?: string;
+    video_url?: string;
+    notes?: string;
+}
+
 export interface MountainDTO {
     id: number;
     name_en: string;
@@ -28,6 +35,7 @@ export interface MountainDTO {
     season_status: string;
     latest_snapshot?: SnapshotDTO;
     weekend_score?: ScoreDTO;
+    climb?: ClimbDTO;
 }
 
 export interface BoardFiltersState {

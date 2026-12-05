@@ -41,6 +41,15 @@ type MountainDTO struct {
 	SeasonWindow   *SeasonWindowDTO `json:"season_window,omitempty"`
 	LatestSnapshot *SnapshotDTO     `json:"latest_snapshot,omitempty"`
 	WeekendScore   *ScoreDTO        `json:"weekend_score,omitempty"`
+	Climb          *ClimbDTO        `json:"climb,omitempty"`
+}
+
+// ClimbDTO exposes a completed quest entry for a mountain.
+type ClimbDTO struct {
+	ClimbedAt    string `json:"climbed_at"`
+	SpotGuideURL string `json:"spot_guide_url,omitempty"`
+	VideoURL     string `json:"video_url,omitempty"`
+	Notes        string `json:"notes,omitempty"`
 }
 
 // SeasonWindowDTO exposes curated season metadata.
@@ -80,7 +89,7 @@ func LoadPayload(ctx context.Context) (Payload, error) {
 	}
 
 	mountains, err := model.Query[models.Mountain]().
-		With("latest_snapshot", "season_window", "weekend_score").
+		With("latest_snapshot", "season_window", "weekend_score", "climb").
 		OrderBy("id").
 		Get(ctx)
 	if err != nil {
@@ -89,11 +98,15 @@ func LoadPayload(ctx context.Context) (Payload, error) {
 
 	now := time.Now().UTC()
 	var latestFetch time.Time
+	questCompleted := 0
 	dtos := make([]MountainDTO, len(mountains))
 	for i, m := range mountains {
 		dtos[i] = toDTO(m, now, false)
 		if m.LatestSnapshot != nil && m.LatestSnapshot.FetchedAt.After(latestFetch) {
 			latestFetch = m.LatestSnapshot.FetchedAt
+		}
+		if m.Climb != nil {
+			questCompleted++
 		}
 	}
 
@@ -106,7 +119,7 @@ func LoadPayload(ctx context.Context) (Payload, error) {
 	payload := Payload{
 		UpdatedAt:      updatedAt,
 		Stale:          stale,
-		QuestCompleted: 0, // Populated from climbs in Unit 5.
+		QuestCompleted: questCompleted,
 		Mountains:      dtos,
 	}
 
@@ -117,7 +130,7 @@ func LoadPayload(ctx context.Context) (Payload, error) {
 // LoadMountainDetail loads a single mountain with full season window, snapshot, and score.
 func LoadMountainDetail(ctx context.Context, id int64) (MountainDTO, error) {
 	m, err := model.Query[models.Mountain]().
-		With("latest_snapshot", "season_window", "weekend_score").
+		With("latest_snapshot", "season_window", "weekend_score", "climb").
 		Where("id", "=", id).
 		First(ctx)
 	if err != nil {
@@ -188,6 +201,15 @@ func toDTO(m models.Mountain, now time.Time, includeSeasonWindow bool) MountainD
 			Score:   m.WeekendScore.Score,
 			Badge:   m.WeekendScore.Badge,
 			Reasons: reasons,
+		}
+	}
+
+	if m.Climb != nil {
+		dto.Climb = &ClimbDTO{
+			ClimbedAt:    m.Climb.ClimbedAt.UTC().Format("2006-01-02"),
+			SpotGuideURL: m.Climb.SpotGuideURL,
+			VideoURL:     m.Climb.VideoURL,
+			Notes:        m.Climb.Notes,
 		}
 	}
 

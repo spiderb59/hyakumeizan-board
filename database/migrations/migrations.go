@@ -12,4 +12,5 @@ var All = []db.Migration{
 	{Name: "2026_12_05_000001_expand_forecast_snapshots_table", Run: expandForecastSnapshotsTable},
 	{Name: "2026_12_05_000002_create_season_windows_table", Run: createSeasonWindowsTable},
 	{Name: "2026_12_05_000003_create_weekend_scores_table", Run: createWeekendScoresTable},
+	{Name: "2026_12_05_000004_create_climbs_table", Run: createClimbsTable},
 }

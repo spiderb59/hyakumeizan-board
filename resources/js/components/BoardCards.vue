@@ -13,7 +13,15 @@ defineProps<{
         <article v-for="m in mountains" :key="m.id" class="rounded border border-sand bg-white p-3.5">
             <div class="flex items-start justify-between gap-2">
                 <div>
-                    <div class="font-mono text-xs text-ink/50">#{{ m.id }} · {{ m.region }}</div>
+                    <div class="flex items-center gap-1.5 font-mono text-xs text-ink/50">
+                        <span>#{{ m.id }} · {{ m.region }}</span>
+                        <span
+                            v-if="m.climb"
+                            class="rounded border border-pine/30 bg-pine/10 px-1.5 py-0.5 text-[10px] font-medium text-pine"
+                        >
+                            Climbed
+                        </span>
+                    </div>
                     <h2 class="font-medium text-ink">{{ m.name_en }}</h2>
                     <p class="text-xs text-ink/60">{{ m.name_ja }} ({{ m.reading }})</p>
                 </div>

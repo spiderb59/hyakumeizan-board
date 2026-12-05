@@ -117,5 +117,16 @@ func database(ctx context.Context) error {
 		ReasonsJSON: string(reasonsBytes),
 		ComputedAt:  now,
 	}
-	return model.Create(ctx, &ws)
+	if err := model.Create(ctx, &ws); err != nil {
+		return err
+	}
+
+	climb := models.Climb{
+		MountainID:   odaigahara.ID,
+		ClimbedAt:    time.Date(2026, 11, 10, 0, 0, 0, 0, time.UTC),
+		SpotGuideURL: "https://travel-transit.com/",
+		VideoURL:     "https://www.youtube.com/@travel-transit",
+		Notes:        "Mountain 1 of 100 — Odaigahara",
+	}
+	return model.Create(ctx, &climb)
 }
