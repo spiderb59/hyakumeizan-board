@@ -51,6 +51,7 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 
 - **What this app is**: A conditions board for all 100 Famous Mountains of Japan (Nihon Hyaku-meizan) — live summit weather via Open-Meteo (free tier, elevation-aware `jma_seamless`), a transparent "good this weekend?" score, curated season/closure windows, a personal climb log (quest layer), and a small authenticated admin panel. Local-only practice/portfolio project (not hosted, zero paid APIs).
 - **Engineering standards**: Follow [CODING_STANDARDS.md](CODING_STANDARDS.md) in all code and tests.
+- **Design documents**: Living architecture, database, screen, and API docs live under `docs/` (governed by `.agents/rules/design-docs.md` and `CODING_STANDARDS.md` §9; per-unit Definition of Done).
 - **AIDLC workflow**: Controlled by `.agents/rules/ai-dlc.md` and `.aidlc/aidlc-rules/aws-aidlc-rules/core-workflow.md` (classic v1). All plans, decisions, questions, and approvals are logged under `aidlc-docs/` with `aidlc-docs/audit.md` maintained at every stage.
 - **Gate rule**: **No construction or new Unit of Work begins without Shital's explicit gate approval.**
 - **Pre-push rule**: **Run `make lint` (`go vet`, `golangci-lint run`, `npm run check`) and `make test` (`go test -race ./...`, `npm run types:check`) locally before every push.**
