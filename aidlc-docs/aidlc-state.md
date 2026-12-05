@@ -1,8 +1,8 @@
 # AI-DLC State — hyakumeizan-board
 
 - **Workflow:** AI-DLC Classic (v1.0.1)
-- **Current Phase:** CONSTRUCTION — Unit 6 (Admin Panel + Embedded Docs Viewer)
-- **Active Branch:** `unit/6-admin-panel`
+- **Current Phase:** CONSTRUCTION — Unit 7 (Hardening + README + Operations)
+- **Active Branch:** `unit/7-hardening-and-readme`
 
 ## Stage Progress
 - [x] Setup: Environment check, public repo `spiderb59/hyakumeizan-board`, `intent-plan.md` seeded
@@ -21,4 +21,5 @@
 - [x] **STANDING RULE:** Visual Design Language (`docs/design-language-rule`, PR #7 merged at `2de08c8`)
 - [x] **CONSTRUCTION — Unit 4:** The Board UI + Public JSON API (PR #8 merged at `34e1deb`, tagged `unit-4-complete`)
 - [x] **CONSTRUCTION — Unit 5:** Quest Layer (PR #9 merged at `36aef2f`, tagged `unit-5-complete`)
-- [ ] **CONSTRUCTION — Unit 6:** Admin Panel + Embedded Docs Viewer
+- [x] **CONSTRUCTION — Unit 6:** Admin Panel + Embedded Docs Viewer (PR #10 merged at `63c91a4`, tagged `unit-6-complete`)
+- [ ] **CONSTRUCTION — Unit 7:** Hardening + README + Operations

@@ -71,3 +71,7 @@
 ## 2026-12-05T10:28:26+09:00 — Unit 5 Merged & Unit 6 Unlocked
 - **Unit 5 Merged:** PR #9 (`unit/5-quest-layer`) merged into `main` at `36aef2f`; tagged `unit-5-complete`.
 - **Unit 6 Unlocked:** Starting **Unit 6 — Admin Panel (incl. Embedded Docs Viewer)** on branch `unit/6-admin-panel`.
+
+## 2026-12-05T10:48:55+09:00 — Unit 6 Merged & Unit 7 Unlocked
+- **Unit 6 Merged:** PR #10 (`unit/6-admin-panel`) merged into `main` at `63c91a4`; tagged `unit-6-complete`.
+- **Unit 7 Unlocked:** Starting **Unit 7 — Hardening + README + Operations** on branch `unit/7-hardening-and-readme`.
