@@ -1,7 +1,7 @@
 # Database Design — Hyaku-meizan Board
 
 **Engine:** PostgreSQL 17 (`DATABASE_URL` on host port `5434` in local Docker Compose).  
-**Status:** Synced with `database/migrations/` through **Unit 2**. Planned tables are marked `PLANNED`.
+**Status:** Synced with `database/migrations/` through **Unit 3**. Planned tables are marked `PLANNED`.
 
 ---
 
@@ -82,13 +82,46 @@ Managed by `go.laravel.com`:
 
 ---
 
+### `season_windows`
+Curated climbing season and restriction metadata (`2026_12_05_000002_create_season_windows_table.go`).
+
+| Column | Type | Constraints / Default | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `bigint` | PK, auto-increment | |
+| `mountain_id` | `bigint` | UNIQUE FK -> `mountains.id` (`CASCADE`), NOT NULL | 1:1 with `mountains` |
+| `typical_start` | `varchar` | NOT NULL | `MM-DD` start |
+| `typical_end` | `varchar` | NOT NULL | `MM-DD` end |
+| `winter_closed` | `boolean` | NOT NULL, default `false` | |
+| `restricted` | `boolean` | NOT NULL, default `false` | Volcanic / official alert |
+| `restriction_note` | `text` | NOT NULL, default `''` | |
+| `official_url` | `varchar` | NOT NULL | Official park / JMA URL |
+| `created_at`, `updated_at` | `timestamp` | NOT NULL | |
+
+- **Relations:** `belongs_to` `mountain`.
+- **Invariants:** Exactly 100 curated rows seeded from `database/seeders/season_windows.json`.
+
+---
+
+### `weekend_scores`
+Computed transparent weekend signal per snapshot (`2026_12_05_000003_create_weekend_scores_table.go`).
+
+| Column | Type | Constraints / Default | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `bigint` | PK, auto-increment | |
+| `mountain_id` | `bigint` | FK -> `mountains.id` (`CASCADE`), NOT NULL | |
+| `snapshot_id` | `bigint` | FK -> `forecast_snapshots.id` (`CASCADE`), NOT NULL | |
+| `score` | `integer` | NOT NULL | `0..100` |
+| `badge` | `varchar` | NOT NULL | `good` / `mixed` / `poor` / `closed_winter` / `restricted` |
+| `reasons_json` | `text` | NOT NULL | JSON array of human-readable reasons |
+| `computed_at` | `timestamp` | NOT NULL | |
+| `created_at`, `updated_at` | `timestamp` | NOT NULL | |
+
+- **Indexes:** `(mountain_id, computed_at)`.
+- **Relations:** `belongs_to` `mountain`, `belongs_to` `snapshot`.
+
+---
+
 ## 2. Planned Tables (`PLANNED`)
-
-### `season_windows` (`PLANNED — Unit 3`)
-- 1:1 curated season/closure metadata per mountain: `id`, `mountain_id` (unique FK), `typical_start` (MM-DD), `typical_end` (MM-DD), `winter_closed` (bool), `restricted` (bool), `restriction_note` (text), `official_url` (varchar), timestamps.
-
-### `weekend_scores` (`PLANNED — Unit 3`)
-- Computed weekend signal per mountain/snapshot: `id`, `mountain_id` (FK), `snapshot_id` (FK), `score` (0–100), `badge` (`good`/`mixed`/`poor`/`closed`), `reasons_json` (text), `computed_at` (timestamp), timestamps.
 
 ### `climbs` (`PLANNED — Unit 5`)
 - Personal quest log: `id`, `mountain_id` (FK), `climbed_at` (date), `spot_guide_url` (varchar), `video_url` (varchar), `notes` (text), timestamps.
