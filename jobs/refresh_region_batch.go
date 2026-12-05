@@ -9,6 +9,7 @@ import (
 
 	"go.laravel.com/model"
 	"go.laravel.com/queue"
+	"go.laravel.com/tracing"
 
 	"app/models"
 	"app/services"
@@ -32,6 +33,9 @@ func (RefreshRegionBatch) JobOptions() queue.Options {
 // Handle fetches the region's batch from Open-Meteo and persists snapshots and weekend scores.
 // On fetch failure it returns an error without touching existing snapshots.
 func (j RefreshRegionBatch) Handle(ctx context.Context) error {
+	ctx, span := tracing.Start(ctx, "jobs.RefreshRegionBatch", "region", j.Region)
+	defer span.End()
+
 	mountains, err := model.Query[models.Mountain]().
 		With("season_window").
 		Where("region", "=", j.Region).

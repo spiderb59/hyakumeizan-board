@@ -1,6 +1,6 @@
 # System Architecture — Hyaku-meizan Board
 
-**Status:** Current through **Unit 6** (Walking Skeleton through Admin Panel + Embedded Docs Viewer). Hardening (`Unit 7`) is `PLANNED`.
+**Status:** Current through **Unit 7** (Hardening + README + Operations complete).
 
 ## 1. Overview
 Hyaku-meizan Board is a local-first, single-binary Laravel for Go (`go.laravel.com v0.2.0`) web application backed by PostgreSQL 17 and a Vue 3 + Inertia v3 frontend. It is unhosted and uses zero paid APIs.
@@ -16,18 +16,16 @@ Hyaku-meizan Board is a local-first, single-binary Laravel for Go (`go.laravel.c
 - **Quest Layer (`models/climb.go`)**: Personal climb log (`climbs` table, seeded with `Odaigahara`), surfaced in `QuestProgress` (`X / 100`) and row badges/links.
 - **Admin Panel & Docs Viewer (`handlers/admin/`, `docs/docs.go`, `resources/js/pages/Admin/`)**: Session-authenticated `/admin/*` routes (`auth.Authenticate{}`) for Season Windows CRUD (with `validation.Sometimes` absent-input guard), Climbs CRUD, Ingestion status/manual refresh, and embedded read-only Design Docs Viewer.
 
-## 3. Planned Components (`PLANNED`)
-- **Hardening (`Unit 7`)**: API rate limiting, custom error pages, tracing, production-grade `README.md`.
+- **Hardening & Observability (`bootstrap/app.go`, `resources/js/pages/Error.vue`, `services/board/board.go`, `jobs/refresh_region_batch.go`)**: Public `/api/*` throttled at `60 req/min` (`middleware.ThrottlePerMinute(60)`), Inertia `Error.vue` styled with Travel & Transit tokens, and OpenTelemetry spans (`tracing.Start`) on board payload assembly and region weather refresh jobs.
 
-## 4. Data Flow
+## 3. Data Flow
 ```
 Open-Meteo API (jma_seamless)
   -> weather:refresh (every 3h) -> RefreshRegionBatch (queued by region)
-  -> ForecastSnapshot (PostgreSQL)
-  -> [PLANNED: WeekendScore + Board Cache invalidation]
-  -> GET / (Inertia Board.vue) [+ PLANNED: GET /api/mountains]
+  -> ForecastSnapshot + WeekendScore (PostgreSQL) -> Board Cache invalidation
+  -> GET / (Inertia Board.vue) + GET /api/mountains (60 req/min)
 ```
 
-## 5. Deployment & Local Runtime Shape
+## 4. Deployment & Local Runtime Shape
 - **Local stack (`docker-compose.yml` + `Makefile`)**: `postgres` (host port `5434`), `app`, `worker`, `scheduler` (multi-stage `Dockerfile` building Go binary + Vite assets into `alpine:3.21`).
 - **Dev runner**: `make up && make migrate && make seed && make dev` (`laravel dev`).

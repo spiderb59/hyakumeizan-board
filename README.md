@@ -1,34 +1,69 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Hyaku-meizan Board
 
-## About Laravel
+A weekend conditions board for all **100 Famous Mountains of Japan (Nihon Hyaku-meizan / 日本百名山)** — combining live elevation-aware summit forecasts from Open-Meteo (`jma_seamless`), a transparent "good this weekend?" score, curated season/closure windows, a personal climb log (quest layer), and an authenticated admin panel with an embedded design-docs viewer.
 
-Laravel for Go is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+Built with **Laravel for Go (`go.laravel.com`)**, **Vue 3 + Inertia v3 + Tailwind CSS**, and **PostgreSQL 17**. Local-first, single-binary, zero paid APIs.
 
-- [Simple, fast routing engine](https://laravel.com/go/docs/routing).
-- Expressive [request validation](https://laravel.com/go/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/go/docs/session) and [cache](https://laravel.com/go/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/go/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/go/docs/migrations).
-- [Robust background job processing](https://laravel.com/go/docs/queues).
-- [Concurrent task management](https://laravel.com/go/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/go/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/go/docs/broadcasting).
-- Modern full-stack frontend integration with [Inertia](https://laravel.com/go/docs/inertia).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Architecture
 
-## Learning Laravel
+```mermaid
+flowchart LR
+    OM["Open-Meteo API<br/>(jma_seamless, CC BY 4.0)"] -->|3h schedule / manual refresh| W["Queue Worker<br/>RefreshRegionBatch"]
+    W -->|Normalise + score| DB[(PostgreSQL 17)]
+    W -->|Invalidate| C["Board Cache<br/>(board:payload:v1)"]
+    DB --> B["Board Service<br/>(services/board)"]
+    C --> B
+    B --> WEB["GET /<br/>Inertia + Vue 3 Board"]
+    B --> API["GET /api/mountains<br/>(60 req/min rate limit)"]
+    ADM["/admin/*<br/>(auth.Authenticate)"] --> DB
+    ADM --> DOCS["Embedded docs/<br/>(//go:embed + goldmark)"]
+```
 
-Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).
+---
 
-## Code of Conduct
+## Quick Start (Two Commands)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Prerequisites: **Go 1.25+**, **Node 22+**, **Docker** (for PostgreSQL 17).
 
-## Security Vulnerabilities
+1. **Start Postgres, run migrations, and seed the 100 peaks + curated season windows:**
+   ```bash
+   make up && make migrate && make seed
+   ```
+2. **Start the full-stack dev runner (Go server, queue worker, Vite SSR/HMR):**
+   ```bash
+   make dev
+   ```
+   Optional: pull live summit forecasts from Open-Meteo right away:
+   ```bash
+   make refresh
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- **Public Board:** http://localhost:8000
+- **Public JSON API:** http://localhost:8000/api/mountains
+- **Admin Panel:** http://localhost:8000/admin/login (`admin@hyakumeizan.local` / `password` from the local seeder)
 
-## License
+### Useful Commands
+- `make test` — `go test -race ./...` and `npm run types:check`
+- `make lint` — `go vet ./...`, `golangci-lint run`, and `npm run check`
+- `npm test` — frontend Vitest unit tests (`vp test run`)
+- `make down` — stop Docker containers
 
-Laravel for Go is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Data Sources & Attribution
+
+- **Weather Forecasts:** [Open-Meteo](https://open-meteo.com/) (`jma_seamless` model with summit elevation, freezing level height, and 700 hPa wind), used under **CC BY 4.0**.
+- **100-Mountain Dataset:** Cross-checked from Japanese & English Wikipedia, Wikidata, and elevation references (`database/seeders/mountains.json`).
+- **Season & Closure Windows:** Curated from official Japanese national park, prefectural, and JMA volcano advisory sources (`database/seeders/season_windows.json`).
+
+> [!NOTE]
+> **Future Hosting / Commercial Tripwire:** Open-Meteo's free tier is for non-commercial use only. If this project is ever hosted publicly with commercial traffic or monetization, switch to a commercial Open-Meteo plan or paid weather provider before launch.
+
+---
+
+## Documentation
+
+- **Living Design Docs:** [docs/](docs/README.md) (Architecture, Database Design, Screen Designs, API Design — also viewable read-only at `/admin/docs` when signed in).
+- **AI-DLC Project History & ADRs:** [aidlc-docs/](aidlc-docs/aidlc-state.md)
