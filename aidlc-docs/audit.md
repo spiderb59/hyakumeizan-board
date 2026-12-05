@@ -75,3 +75,9 @@
 ## 2026-12-05T10:48:55+09:00 — Unit 6 Merged & Unit 7 Unlocked
 - **Unit 6 Merged:** PR #10 (`unit/6-admin-panel`) merged into `main` at `63c91a4`; tagged `unit-6-complete`.
 - **Unit 7 Unlocked:** Starting **Unit 7 — Hardening + README + Operations** on branch `unit/7-hardening-and-readme`.
+
+## 2026-12-05T10:58:35+09:00 — Unit 7 Merged & Final Gate Closed
+- **Unit 7 Merged:** PR #11 (`unit/7-hardening-and-readme`) merged into `main` at `8d723e6`; tagged `unit-7-complete`.
+- **Docs Audit:** Verified all 10 `docs/` files against codebase, routes, and migrations; updated `docs/README.md` status table to reflect Units 0–7 complete.
+- **Final Verification:** Full `make lint`, `make test`, `npm test`, and `npm run build` pass on `main`.
+- **Project Complete:** All Units 0–7 approved and closed.

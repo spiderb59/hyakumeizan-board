@@ -1,8 +1,8 @@
 # AI-DLC State — hyakumeizan-board
 
 - **Workflow:** AI-DLC Classic (v1.0.1)
-- **Current Phase:** CONSTRUCTION — Unit 7 (Hardening + README + Operations)
-- **Active Branch:** `unit/7-hardening-and-readme`
+- **Current Phase:** COMPLETE — All Units (0–7) Shipped
+- **Active Branch:** `main`
 
 ## Stage Progress
 - [x] Setup: Environment check, public repo `spiderb59/hyakumeizan-board`, `intent-plan.md` seeded
@@ -22,4 +22,5 @@
 - [x] **CONSTRUCTION — Unit 4:** The Board UI + Public JSON API (PR #8 merged at `34e1deb`, tagged `unit-4-complete`)
 - [x] **CONSTRUCTION — Unit 5:** Quest Layer (PR #9 merged at `36aef2f`, tagged `unit-5-complete`)
 - [x] **CONSTRUCTION — Unit 6:** Admin Panel + Embedded Docs Viewer (PR #10 merged at `63c91a4`, tagged `unit-6-complete`)
-- [ ] **CONSTRUCTION — Unit 7:** Hardening + README + Operations
+- [x] **CONSTRUCTION — Unit 7:** Hardening + README + Operations (PR #11 merged at `8d723e6`, tagged `unit-7-complete`)
+- [x] **FINAL GATE:** Approved by Shital (2026-12-05) — All 8 units complete, docs audited, full test & lint pass on `main`
