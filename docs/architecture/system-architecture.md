@@ -1,0 +1,33 @@
+# System Architecture — Hyaku-meizan Board
+
+**Status:** Current through **Unit 2** (Walking Skeleton + Vue 3 Spike + 100-Mountain Dataset + Open-Meteo Ingestion). Planned components are marked `PLANNED`.
+
+## 1. Overview
+Hyaku-meizan Board is a local-first, single-binary Laravel for Go (`go.laravel.com v0.2.0`) web application backed by PostgreSQL 17 and a Vue 3 + Inertia v3 frontend. It is unhosted and uses zero paid APIs.
+
+## 2. Current Components (Implemented)
+- **Web Server (`main.go`, `bootstrap/app.go`, `routes/web.go`, `handlers/board/board.go`)**: Serves `GET /` via Inertia v3 (`Board.vue`), eager-loading `Mountain.LatestSnapshot` (`With("latest_snapshot")`).
+- **Database (`PostgreSQL 17`, `database/migrations/`, `database/seeders/`)**: Stores `mountains` (all 100 Nihon Hyaku-meizan peaks seeded from embedded `mountains.json`), `forecast_snapshots`, `users`, and framework `cache`/`jobs`/`sessions` tables.
+- **Open-Meteo Client (`services/openmeteo/client.go`)**: Batched HTTP client querying `models=jma_seamless` with summit `elevation`, `freezing_level_height`, `wind_speed_700hPa`, and full hourly variables; normalises into `ForecastSnapshot` rows.
+- **Queue & Scheduler (`jobs/refresh_region_batch.go`, `commands/weather_refresh.go`, `commands/schedule.go`)**: `weather:refresh` dispatches one `RefreshRegionBatch` job per region every 3 hours (`0 */3 * * *`, `WithoutOverlapping`). Failed fetches return an error for backoff retry (3 tries) and leave prior snapshots intact.
+- **Frontend (`resources/js/`, `vite.config.ts`)**: Vue 3 (`@inertiajs/vue3`) compiled with Vite Plus (`vp build`) and Tailwind CSS v4 (`paper` / `pine` / `vermillion` tokens + `Fraunces`).
+
+## 3. Planned Components (`PLANNED`)
+- **Weekend Scorer (`Unit 3`)**: Pure Go `EvaluateWeekend(snapshot, mountain, season)` function + `WeekendScore` persistence + 100 curated `SeasonWindow` rows.
+- **Board Cache & Public JSON API (`Unit 4`)**: Cached 100-peak board DTO (`< 150 KB`, `< 300 ms`), invalidated on ingestion/admin writes; `GET /api/mountains` and `GET /api/mountains/{id}`.
+- **Quest Layer (`Unit 5`)**: `Climb` model + `Ōdaigahara` climb #1 + `QuestProgress` header.
+- **Admin Panel (`Unit 6`)**: Session-authenticated `/admin` routes for Season Windows CRUD, Climbs CRUD, Ingestion status/manual refresh, read-only Mountains list, and embedded **Admin Docs Viewer** (`//go:embed docs`).
+- **Hardening (`Unit 7`)**: API rate limiting, custom error pages, tracing, production-grade `README.md`.
+
+## 4. Data Flow
+```
+Open-Meteo API (jma_seamless)
+  -> weather:refresh (every 3h) -> RefreshRegionBatch (queued by region)
+  -> ForecastSnapshot (PostgreSQL)
+  -> [PLANNED: WeekendScore + Board Cache invalidation]
+  -> GET / (Inertia Board.vue) [+ PLANNED: GET /api/mountains]
+```
+
+## 5. Deployment & Local Runtime Shape
+- **Local stack (`docker-compose.yml` + `Makefile`)**: `postgres` (host port `5434`), `app`, `worker`, `scheduler` (multi-stage `Dockerfile` building Go binary + Vite assets into `alpine:3.21`).
+- **Dev runner**: `make up && make migrate && make seed && make dev` (`laravel dev`).
