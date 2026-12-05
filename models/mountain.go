@@ -21,4 +21,5 @@ type Mountain struct {
 	LatestSnapshot    *ForecastSnapshot  `json:"latest_snapshot,omitzero" model:"has_one,of_many=latest"`
 	SeasonWindow      *SeasonWindow      `json:"season_window,omitzero" model:"has_one"`
 	WeekendScore      *WeekendScore      `json:"weekend_score,omitzero" model:"has_one,of_many=latest"`
+	Climb             *Climb             `json:"climb,omitzero" model:"has_one"`
 }
