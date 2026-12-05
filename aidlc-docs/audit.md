@@ -58,3 +58,8 @@
 ## 2026-12-05T09:17:36+09:00 — Design Language Rule (Shital's Direction)
 - **Unit 3 Merged:** PR #6 (`unit/3-weekend-scoring`) merged into `main` at `20f83b9` (prior to this branch).
 - **Visual Design Language Rule:** Added `CODING_STANDARDS.md` §10, updated `.agents/rules/design-docs.md`, and created `.agents/skills/board-frontend/SKILL.md` locking Travel & Transit tokens (`paper`, `ink`, `pine`, `moss`, `vermillion`, `sand`, `deep`), `Fraunces` + `Plus Jakarta Sans` + `IBM Plex Mono`, zero gradients/AI-slop, and Unit 4 screenshot gate.
+
+## 2026-12-05T09:21:05+09:00 — Unit 3 & Design Language Rule Merged, Unit 4 Unlocked
+- **Unit 3 Tagged:** `unit-3-complete` tagged at merge commit `20f83b9`.
+- **Design Language Rule Merged:** PR #7 (`docs/design-language-rule`) merged into `main` at `2de08c8`.
+- **Unit 4 Unlocked:** Starting **Unit 4 — The Board UI + Public JSON API** on branch `unit/4-board-ui-and-api`.
