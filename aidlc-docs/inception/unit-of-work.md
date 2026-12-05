@@ -74,12 +74,15 @@ flowchart TD
 - Feature test verifying `QuestProgress` count and climb links in board + `/api/mountains/{id}` payload.
 
 ## Unit 6 — Admin Panel
+> **Scope Change (2026-12-05, Shital):** Added read-only **Admin Docs Viewer** rendering `docs/` embedded at build time (`//go:embed`) and rendered server-side by category (Architecture / Database / Screens / API).
+
 **Scope:**
 - Session auth (single admin user), login/logout.
 - Season Windows CRUD, Climbs CRUD, Ingestion screen (batch status + manual `"Refresh now"` trigger), read-only Mountains list.
+- **Docs Viewer (read-only)**: embeds `docs/` at build time, renders markdown server-side, navigable by category (`Architecture`, `Database`, `Screens`, `API`), no in-admin editing.
 - Cache invalidation on SeasonWindow/Climb mutations; absent-input guard on updates.
 **Tests-first outline:**
-- Feature tests: unauthenticated `/admin/*` redirects to login; authenticated CRUD for SeasonWindows and Climbs; PATCH with omitted optional fields does not clear unrelated data; manual refresh dispatches queued jobs.
+- Feature tests: unauthenticated `/admin/*` redirects to login; authenticated CRUD for SeasonWindows and Climbs; PATCH with omitted optional fields does not clear unrelated data; manual refresh dispatches queued jobs; `/admin/docs` renders embedded markdown by category and returns 404 for unknown paths.
 
 ## Unit 7 — Hardening + README + Operations
 **Scope:**

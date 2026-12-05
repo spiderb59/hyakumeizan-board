@@ -48,3 +48,12 @@ Run `make lint` and `make test` locally before every push — never rely on CI t
 - **Explicit DI**: wire dependencies in `services.New` and resolve via `services.From(ctx)`.
 - **Typed input**: use typed validation structs (`r.Validate`, `r.Query`) and `validation.For` rules.
 - **Background work**: register jobs, listeners, and scheduled tasks in `commands/` and `jobs/` per the bundled framework skills.
+
+## 9. Design Documents (Definition of Done)
+- Living design docs live under `docs/` (`docs/architecture/`, `docs/database/`, `docs/screens/`, `docs/api/`, indexed in `docs/README.md`) per [.agents/rules/design-docs.md](.agents/rules/design-docs.md).
+- **Definition of done**: a unit PR is incomplete without its `docs/` delta.
+  - New/changed table -> `docs/database/database-design.md` updated.
+  - New/changed screen -> `docs/screens/<screen>.md` updated.
+  - Shape change -> `docs/architecture/system-architecture.md` updated.
+  - PR description must list the `docs/` files changed (or state `"no docs impact"` and why).
+- Keep docs concise and factual (short sections, tables for schema, no prose padding). A doc that describes yesterday's schema is worse than no doc.
