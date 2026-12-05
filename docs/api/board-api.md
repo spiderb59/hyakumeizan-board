@@ -1,6 +1,6 @@
 # Board JSON API Design
 
-**Status:** Implemented in **Unit 4** (`handlers/api/mountains.go`, `routes/api.go`). Rate limiting (`Unit 7`) is `PLANNED`.
+**Status:** Implemented in **Unit 4** (`handlers/api/mountains.go`, `routes/api.go`) with rate limiting from **Unit 7** (`bootstrap/app.go`).
 
 ## 1. Consumers
 - External portfolio reviewers / scripts inspecting the API design.
@@ -40,5 +40,5 @@
 - **Purpose:** Return full detail for a single peak (including full season window metadata, official URL, and climb notes).
 - **Responses:** `200 OK` or `404 Not Found`.
 
-## 3. Rate Limiting (`PLANNED — Unit 7`)
-- Public `/api/*` endpoints will be rate-limited per IP using the framework's rate limiter (`429 Too Many Requests`).
+## 3. Rate Limiting (Implemented — Unit 7)
+- Public `/api/*` endpoints are rate-limited to **60 requests per minute** per client IP (or authenticated user) via `middleware.ThrottlePerMinute(60)` in `bootstrap/app.go`, returning `429 Too Many Requests` once exceeded.
