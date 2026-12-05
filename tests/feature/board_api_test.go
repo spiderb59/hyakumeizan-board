@@ -15,9 +15,9 @@ import (
 )
 
 type apiMountainsResponse struct {
-	UpdatedAt      string             `json:"updated_at"`
-	Stale          bool               `json:"stale"`
-	QuestCompleted int                `json:"quest_completed"`
+	UpdatedAt      string              `json:"updated_at"`
+	Stale          bool                `json:"stale"`
+	QuestCompleted int                 `json:"quest_completed"`
 	Mountains      []board.MountainDTO `json:"mountains"`
 }
 
@@ -33,7 +33,7 @@ func TestPublicAPIReturns100MountainsAndDetail(t *testing.T) {
 
 	res := client.Get("/api/mountains").AssertOK()
 	var payload apiMountainsResponse
-	if err := json.Unmarshal(res.Body(), &payload); err != nil {
+	if err := json.Unmarshal([]byte(res.Body), &payload); err != nil {
 		t.Fatalf("decode /api/mountains: %v", err)
 	}
 	if len(payload.Mountains) != 100 {
@@ -65,7 +65,7 @@ func TestPublicAPIReturns100MountainsAndDetail(t *testing.T) {
 
 	res2 := client.Get("/api/mountains").AssertOK()
 	var payload2 apiMountainsResponse
-	if err := json.Unmarshal(res2.Body(), &payload2); err != nil {
+	if err := json.Unmarshal([]byte(res2.Body), &payload2); err != nil {
 		t.Fatalf("decode /api/mountains after invalidation: %v", err)
 	}
 	if payload2.Mountains[0].LatestSnapshot == nil || payload2.Mountains[0].LatestSnapshot.TempC != 9.9 {
