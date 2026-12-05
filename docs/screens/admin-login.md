@@ -1,16 +1,15 @@
-# Screen Design — Admin Login (`PLANNED — Unit 6`)
+# Screen Design — Admin Login
 
-**Status:** `PLANNED` (not yet implemented).
+**Status:** Implemented in **Unit 6** (`resources/js/pages/Admin/Login.vue`).
 
 ## 1. Purpose
 Authenticate the single admin maintainer (`Shital`) to access `/admin/*` curation, quest, ingestion, and docs routes.
 
-## 2. Planned Layout & Components
-- `resources/js/pages/Admin/Login.vue`: centered card on `bg-paper`, email + password inputs, validation error display, submit button.
+## 2. Visual Design Language (`CODING_STANDARDS.md` §10)
+- `bg-paper` canvas with centered flat `bg-white border-sand` card; `vermillion` overline (`Admin`), `Fraunces` heading, `Plus Jakarta Sans` inputs, `pine` submit button, zero gradients/glows.
 
 ## 3. Data & Auth
-- `POST /admin/login` using Laravel for Go session authentication (`auth.Session[models.User]`), CSRF-protected.
-- Redirects authenticated users to `/admin/season-windows` (or intended URL).
+- `GET /admin/login` (`ShowLogin`), `POST /admin/login` (`StoreLogin` using `auth.Attempt` + typed `LoginInput`), `POST /admin/logout` (`DestroySession`).
 
 ## 4. States & Interactions
-- **Idle / Submitting / Validation Error**: inline field errors via Inertia form helper; disabled submit while processing.
+- **Idle / Submitting (`form.processing` disables submit) / Validation Error (inline `text-vermillion` field errors)**.

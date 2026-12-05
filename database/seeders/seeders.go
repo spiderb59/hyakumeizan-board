@@ -8,6 +8,7 @@ import (
 	"time"
 
 	laravel "go.laravel.com"
+	"go.laravel.com/hash"
 	"go.laravel.com/model"
 
 	"app/database/factories"
@@ -40,6 +41,18 @@ func database(ctx context.Context) error {
 	if _, err := factories.User.Create(ctx, func(user *models.User) {
 		user.Name = "Test User"
 		user.Email = "test@example.com"
+	}); err != nil {
+		return err
+	}
+
+	hashedPassword, err := hash.Make(ctx, "password")
+	if err != nil {
+		return err
+	}
+	if _, err := factories.User.Create(ctx, func(user *models.User) {
+		user.Name = "Admin"
+		user.Email = "admin@hyakumeizan.local"
+		user.Password = hashedPassword
 	}); err != nil {
 		return err
 	}

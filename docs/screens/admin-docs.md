@@ -1,17 +1,17 @@
-# Screen Design — Admin Docs Viewer (`PLANNED — Unit 6`)
+# Screen Design — Admin Docs Viewer
 
-**Status:** `PLANNED` (added by Shital's scope update on 2026-12-05).
+**Status:** Implemented in **Unit 6** (`docs/docs.go`, `handlers/admin/docs_viewer.go`, `resources/js/pages/Admin/Docs.vue`).
 
 ## 1. Purpose
 Render the repository's `docs/` markdown inside the authenticated admin panel so the running binary always exposes the exact architecture, database, screen, and API docs matching its build.
 
-## 2. Planned Layout & Components
-- `resources/js/pages/Admin/Docs.vue`: two-column layout with category navigation (`Architecture`, `Database`, `Screens`, `API`) on the left and server-rendered HTML markdown body on the right.
+## 2. Visual Design Language (`CODING_STANDARDS.md` §10)
+- Two-column layout (`AdminLayout.vue`): flat `bg-white border-sand` category sidebar (`vermillion` category headers, `pine` active doc pill) and server-rendered prose/tables styled with `Fraunces` headings, `Plus Jakarta Sans` body, and `IBM Plex Mono` code blocks.
 
 ## 3. Data & Invariants
-- **Embedded at build time**: `docs/` is embedded via `//go:embed` so no filesystem path is required in the runtime container.
-- **Server-side rendering**: Markdown is converted to safe HTML on the Go backend.
+- **Embedded at build time**: `docs/docs.go` embeds `README.md`, `architecture/*.md`, `database/*.md`, `screens/*.md`, `api/*.md` via `//go:embed`.
+- **Server-side rendering**: `docs.Render` escapes HTML and converts markdown to safe HTML; rejects `..` traversal and missing files with `404`.
 - **Read-only**: No editing from the admin UI; docs change only via PRs.
 
 ## 4. States
-- **Index / Document View / 404 Unknown Doc**.
+- **Default (`README.md`) / Selected Doc (`?doc=...`) / 404 Unknown Doc**.
