@@ -49,3 +49,8 @@
 - **Standing Rule:** Installed `.agents/rules/design-docs.md`, updated `CODING_STANDARDS.md` (§9 Definition of Done), and added pointer in `AGENTS.md`.
 - **Backfill:** Created `docs/README.md`, `docs/architecture/system-architecture.md`, `docs/database/database-design.md`, `docs/api/board-api.md`, `docs/screens/board.md`, and planned screen stubs (`admin-login.md`, `admin-season-windows.md`, `admin-climbs.md`, `admin-ingestion.md`, `admin-docs.md`).
 - **Scope Change:** Updated `unit-of-work.md` (Unit 6) and added **ADR-007** in `decisions.md` for the embedded, server-rendered, read-only Admin Docs Viewer.
+
+## 2026-12-05T09:09:31+09:00 — Unit 2 & Design Docs Merged, Unit 3 Unlocked
+- **Unit 2 Tagged:** `unit-2-complete` tagged at merge commit `63f3449`.
+- **Design Docs Merged:** PR #5 (`docs/design-docs-foundation`) merged into `main` at `eb43d63`.
+- **Unit 3 Unlocked:** Starting **Unit 3 — Weekend Scoring + Season Curation** on branch `unit/3-weekend-scoring`.
