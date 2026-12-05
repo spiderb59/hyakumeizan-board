@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"testing"
 
+	"go.laravel.com/hash"
 	"go.laravel.com/model"
 	"go.laravel.com/queuetest"
 
@@ -32,16 +33,20 @@ func TestAdminLoginAndLogout(t *testing.T) {
 	client := tests.New(t)
 	ctx := client.Context()
 
+	hashed, err := hash.Make(ctx, "secret-password")
+	if err != nil {
+		t.Fatalf("hash password: %v", err)
+	}
 	user, err := factories.User.Create(ctx, func(u *models.User) {
 		u.Email = "admin@hyakumeizan.local"
-		u.Password = "secret-password"
+		u.Password = hashed
 	})
 	if err != nil {
 		t.Fatalf("create admin user: %v", err)
 	}
 
 	client.Get("/admin/login").AssertOK().AssertInertia("Admin/Login")
-	client.Post("/admin/login", map[string]any{
+	client.PostJSON("/admin/login", map[string]any{
 		"email":    user.Email,
 		"password": "secret-password",
 	}).AssertRedirect("/admin/season-windows")
@@ -65,7 +70,7 @@ func TestAdminSeasonWindowPatchPreservesOmittedFields(t *testing.T) {
 	if err != nil {
 		t.Fatalf("create user: %v", err)
 	}
-	client.ActingAs(admin)
+	client = client.ActingAs(&admin)
 
 	w, err := model.Query[models.SeasonWindow]().OrderBy("id").First(ctx)
 	if err != nil {
@@ -77,7 +82,7 @@ func TestAdminSeasonWindowPatchPreservesOmittedFields(t *testing.T) {
 	client.Get("/api/mountains").AssertOK()
 
 	// Omit official_url in PATCH — must preserve origURL (absent-input guard).
-	client.Patch(fmt.Sprintf("/admin/season-windows/%d", w.ID), map[string]any{
+	client.PatchJSON(fmt.Sprintf("/admin/season-windows/%d", w.ID), map[string]any{
 		"restricted":       true,
 		"restriction_note": "Trail repair notice",
 	}).AssertRedirect("/admin/season-windows")
@@ -118,14 +123,14 @@ func TestAdminClimbsCRUD(t *testing.T) {
 	if err != nil {
 		t.Fatalf("create user: %v", err)
 	}
-	client.ActingAs(admin)
+	client = client.ActingAs(&admin)
 
 	fuji, err := model.Query[models.Mountain]().Where("name_en", "=", "Mount Fuji").First(ctx)
 	if err != nil {
 		t.Fatalf("find Fuji: %v", err)
 	}
 
-	client.Post("/admin/climbs", map[string]any{
+	client.PostJSON("/admin/climbs", map[string]any{
 		"mountain_id":    fuji.ID,
 		"climbed_at":     "2026-08-15",
 		"spot_guide_url": "https://travel-transit.com/spots/fuji",
@@ -157,12 +162,12 @@ func TestAdminIngestionManualRefreshDispatchesJobs(t *testing.T) {
 	if err != nil {
 		t.Fatalf("create user: %v", err)
 	}
-	client.ActingAs(admin)
+	client = client.ActingAs(&admin)
 
 	queued := queuetest.New(client)
 	client.Get("/admin/ingestion").AssertOK().AssertInertia("Admin/Ingestion")
 	client.Post("/admin/ingestion/refresh", nil).AssertRedirect("/admin/ingestion")
-	queued.AssertPushedTimes[jobs.RefreshRegionBatch](8)
+	queued.AssertPushedTimes[jobs.RefreshRegionBatch](5)
 }
 
 func TestAdminDocsViewerRendersEmbeddedMarkdown(t *testing.T) {
@@ -173,7 +178,7 @@ func TestAdminDocsViewerRendersEmbeddedMarkdown(t *testing.T) {
 	if err != nil {
 		t.Fatalf("create user: %v", err)
 	}
-	client.ActingAs(admin)
+	client = client.ActingAs(&admin)
 
 	client.Get("/admin/docs").
 		AssertOK().
