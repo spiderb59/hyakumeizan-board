@@ -1,0 +1,1002 @@
+[
+    {
+        "mountain_id": 1,
+        "name_en": "Mount Rishiri",
+        "typical_start": "06-15",
+        "typical_end": "09-30",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/daisetsuzan/"
+    },
+    {
+        "mountain_id": 2,
+        "name_en": "Mount Rausu",
+        "typical_start": "06-15",
+        "typical_end": "09-30",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/daisetsuzan/"
+    },
+    {
+        "mountain_id": 3,
+        "name_en": "Mount Shari",
+        "typical_start": "06-15",
+        "typical_end": "09-30",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/daisetsuzan/"
+    },
+    {
+        "mountain_id": 4,
+        "name_en": "Akan Volcanic Complex",
+        "typical_start": "06-15",
+        "typical_end": "09-30",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/daisetsuzan/"
+    },
+    {
+        "mountain_id": 5,
+        "name_en": "Daisetsuzan Volcanic Group",
+        "typical_start": "06-15",
+        "typical_end": "09-30",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/daisetsuzan/"
+    },
+    {
+        "mountain_id": 6,
+        "name_en": "Mount Tomuraushi",
+        "typical_start": "06-15",
+        "typical_end": "09-30",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/daisetsuzan/"
+    },
+    {
+        "mountain_id": 7,
+        "name_en": "Mount Tokachi",
+        "typical_start": "06-15",
+        "typical_end": "09-30",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/daisetsuzan/"
+    },
+    {
+        "mountain_id": 8,
+        "name_en": "Mount Poroshiri",
+        "typical_start": "06-15",
+        "typical_end": "09-30",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/daisetsuzan/"
+    },
+    {
+        "mountain_id": 9,
+        "name_en": "Mount Yotei",
+        "typical_start": "06-15",
+        "typical_end": "09-30",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/daisetsuzan/"
+    },
+    {
+        "mountain_id": 10,
+        "name_en": "Mount Iwaki",
+        "typical_start": "06-01",
+        "typical_end": "10-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/bandai/"
+    },
+    {
+        "mountain_id": 11,
+        "name_en": "Hakkōda",
+        "typical_start": "06-01",
+        "typical_end": "10-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/bandai/"
+    },
+    {
+        "mountain_id": 12,
+        "name_en": "Mount Hachimantai",
+        "typical_start": "06-01",
+        "typical_end": "10-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/bandai/"
+    },
+    {
+        "mountain_id": 13,
+        "name_en": "Mount Iwate",
+        "typical_start": "06-01",
+        "typical_end": "10-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/bandai/"
+    },
+    {
+        "mountain_id": 14,
+        "name_en": "Mount Hayachine",
+        "typical_start": "06-01",
+        "typical_end": "10-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/bandai/"
+    },
+    {
+        "mountain_id": 15,
+        "name_en": "Mount Chōkai",
+        "typical_start": "06-01",
+        "typical_end": "10-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/bandai/"
+    },
+    {
+        "mountain_id": 16,
+        "name_en": "Mount Gassan",
+        "typical_start": "06-01",
+        "typical_end": "10-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/bandai/"
+    },
+    {
+        "mountain_id": 17,
+        "name_en": "Mount Asahi",
+        "typical_start": "06-01",
+        "typical_end": "10-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/bandai/"
+    },
+    {
+        "mountain_id": 18,
+        "name_en": "Mount Zaō",
+        "typical_start": "06-01",
+        "typical_end": "10-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/bandai/"
+    },
+    {
+        "mountain_id": 19,
+        "name_en": "Mount Iide",
+        "typical_start": "06-01",
+        "typical_end": "10-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/bandai/"
+    },
+    {
+        "mountain_id": 20,
+        "name_en": "Mount Azuma",
+        "typical_start": "06-01",
+        "typical_end": "10-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/bandai/"
+    },
+    {
+        "mountain_id": 21,
+        "name_en": "Mount Adatara",
+        "typical_start": "06-01",
+        "typical_end": "10-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/bandai/"
+    },
+    {
+        "mountain_id": 22,
+        "name_en": "Mount Bandai",
+        "typical_start": "06-01",
+        "typical_end": "10-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/bandai/"
+    },
+    {
+        "mountain_id": 23,
+        "name_en": "Mount Aizu-Komagatake",
+        "typical_start": "06-01",
+        "typical_end": "10-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/bandai/"
+    },
+    {
+        "mountain_id": 24,
+        "name_en": "Mount Nasu",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/nikko/"
+    },
+    {
+        "mountain_id": 25,
+        "name_en": "Mount Uonuma-Komagatake",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 26,
+        "name_en": "Mount Hiragatake",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/nikko/"
+    },
+    {
+        "mountain_id": 27,
+        "name_en": "Mount Makihata",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 28,
+        "name_en": "Mount Hiuchigatake",
+        "typical_start": "06-01",
+        "typical_end": "10-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/bandai/"
+    },
+    {
+        "mountain_id": 29,
+        "name_en": "Mount Shibutsu",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/nikko/"
+    },
+    {
+        "mountain_id": 30,
+        "name_en": "Mount Tanigawa",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/nikko/"
+    },
+    {
+        "mountain_id": 31,
+        "name_en": "Mount Amakazari",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 32,
+        "name_en": "Mount Naeba",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 33,
+        "name_en": "Mount Myōkō",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 34,
+        "name_en": "Mount Hiuchi",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 35,
+        "name_en": "Mount Takatsuma",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 36,
+        "name_en": "Mount Nantai",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/nikko/"
+    },
+    {
+        "mountain_id": 37,
+        "name_en": "Mount Nikko-Shirane",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/nikko/"
+    },
+    {
+        "mountain_id": 38,
+        "name_en": "Mount Sukai",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/nikko/"
+    },
+    {
+        "mountain_id": 39,
+        "name_en": "Mount Hotaka",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/nikko/"
+    },
+    {
+        "mountain_id": 40,
+        "name_en": "Mount Akagi",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/nikko/"
+    },
+    {
+        "mountain_id": 41,
+        "name_en": "Mount Kusatsu-Shirane",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/nikko/"
+    },
+    {
+        "mountain_id": 42,
+        "name_en": "Mount Azumaya",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/nikko/"
+    },
+    {
+        "mountain_id": 43,
+        "name_en": "Mount Asama",
+        "typical_start": "05-01",
+        "typical_end": "11-10",
+        "winter_closed": true,
+        "restricted": true,
+        "restriction_note": "JMA volcanic alert level 2 — summit crater 2 km exclusion",
+        "official_url": "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/activity_info/306.html"
+    },
+    {
+        "mountain_id": 44,
+        "name_en": "Mount Tsukuba",
+        "typical_start": "01-01",
+        "typical_end": "12-31",
+        "winter_closed": false,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/nikko/"
+    },
+    {
+        "mountain_id": 45,
+        "name_en": "Mount Shirouma",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 46,
+        "name_en": "Mount Goryu",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 47,
+        "name_en": "Mount Kashimayari",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 48,
+        "name_en": "Mount Tsurugi",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 49,
+        "name_en": "Mount Tate (Oyama)",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 50,
+        "name_en": "Mount Yakushi",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 51,
+        "name_en": "Mount Kurobegorō",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 52,
+        "name_en": "Mount Suisho (Kurodake)",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 53,
+        "name_en": "Mount Washiba",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 54,
+        "name_en": "Mount Yari",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 55,
+        "name_en": "Mount Hotaka",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 56,
+        "name_en": "Mount Jōnen",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 57,
+        "name_en": "Mount Kasa",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 58,
+        "name_en": "Mount Yake",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 59,
+        "name_en": "Mount Norikura",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 60,
+        "name_en": "Mount Ontake",
+        "typical_start": "07-01",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "Check Kiso/Otaki summit entry schedule",
+        "official_url": "https://www.data.jma.go.jp/vois/data/tokyo/STOCK/activity_info/312.html"
+    },
+    {
+        "mountain_id": 61,
+        "name_en": "Utsukushigahara Highland",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 62,
+        "name_en": "Mount Kirigamine",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 63,
+        "name_en": "Mount Tateshina",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 64,
+        "name_en": "Yatsugatake",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 65,
+        "name_en": "Mount Ryōkami",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/nikko/"
+    },
+    {
+        "mountain_id": 66,
+        "name_en": "Mount Kumotori",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/nikko/"
+    },
+    {
+        "mountain_id": 67,
+        "name_en": "Mount Kobushi",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 68,
+        "name_en": "Mount Kinpu",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 69,
+        "name_en": "Mount Mizugaki",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 70,
+        "name_en": "Mount Daibosatsu",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 71,
+        "name_en": "Mount Tanzawa",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/nikko/"
+    },
+    {
+        "mountain_id": 72,
+        "name_en": "Mount Fuji",
+        "typical_start": "07-01",
+        "typical_end": "09-10",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.fujisan-climb.jp/"
+    },
+    {
+        "mountain_id": 73,
+        "name_en": "Mount Amagi",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 74,
+        "name_en": "Mount Kisokoma",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 75,
+        "name_en": "Mount Utsugi",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 76,
+        "name_en": "Mount Ena",
+        "typical_start": "04-15",
+        "typical_end": "11-20",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 77,
+        "name_en": "Mount Kaikoma",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 78,
+        "name_en": "Mount Senjo",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 79,
+        "name_en": "Mount Hōō",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 80,
+        "name_en": "Mount Kita",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 81,
+        "name_en": "Mount Aino",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 82,
+        "name_en": "Mount Shiomi",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 83,
+        "name_en": "Mount Warusawa",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 84,
+        "name_en": "Mount Akaishi",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 85,
+        "name_en": "Mount Hijiri",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 86,
+        "name_en": "Mount Tekari",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 87,
+        "name_en": "Mount Haku",
+        "typical_start": "06-15",
+        "typical_end": "10-15",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/chubu/"
+    },
+    {
+        "mountain_id": 88,
+        "name_en": "Mount Arashima",
+        "typical_start": "05-01",
+        "typical_end": "10-31",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/"
+    },
+    {
+        "mountain_id": 89,
+        "name_en": "Mount Ibuki",
+        "typical_start": "05-01",
+        "typical_end": "10-31",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/"
+    },
+    {
+        "mountain_id": 90,
+        "name_en": "Odaigahara",
+        "typical_start": "05-01",
+        "typical_end": "10-31",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/"
+    },
+    {
+        "mountain_id": 91,
+        "name_en": "Mount Ōmine",
+        "typical_start": "05-01",
+        "typical_end": "10-31",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/"
+    },
+    {
+        "mountain_id": 92,
+        "name_en": "Daisen",
+        "typical_start": "05-01",
+        "typical_end": "10-31",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/"
+    },
+    {
+        "mountain_id": 93,
+        "name_en": "Mount Tsurugi",
+        "typical_start": "05-01",
+        "typical_end": "10-31",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/"
+    },
+    {
+        "mountain_id": 94,
+        "name_en": "Mount Ishizuchi",
+        "typical_start": "05-01",
+        "typical_end": "10-31",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/"
+    },
+    {
+        "mountain_id": 95,
+        "name_en": "Mount Kujū",
+        "typical_start": "05-01",
+        "typical_end": "10-31",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/"
+    },
+    {
+        "mountain_id": 96,
+        "name_en": "Mount Sobo",
+        "typical_start": "05-01",
+        "typical_end": "10-31",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/"
+    },
+    {
+        "mountain_id": 97,
+        "name_en": "Mount Aso",
+        "typical_start": "03-01",
+        "typical_end": "11-30",
+        "winter_closed": false,
+        "restricted": true,
+        "restriction_note": "JMA crater gas/volcanic alert check required",
+        "official_url": "https://www.data.jma.go.jp/vois/data/fukuoka/503_Aso/503_index.html"
+    },
+    {
+        "mountain_id": 98,
+        "name_en": "Mount Kirishima",
+        "typical_start": "05-01",
+        "typical_end": "10-31",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/"
+    },
+    {
+        "mountain_id": 99,
+        "name_en": "Mount Kaimon",
+        "typical_start": "05-01",
+        "typical_end": "10-31",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/"
+    },
+    {
+        "mountain_id": 100,
+        "name_en": "Mount Miyanoura",
+        "typical_start": "05-01",
+        "typical_end": "10-31",
+        "winter_closed": true,
+        "restricted": false,
+        "restriction_note": "",
+        "official_url": "https://www.env.go.jp/park/"
+    }
+]
