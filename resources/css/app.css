@@ -4,9 +4,15 @@
 @source not '../../storage';
 
 @theme {
-    --font-sans: 'Inter', 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
     --font-serif: 'Fraunces', ui-serif, Georgia, serif;
-    --color-paper: #faf8f5;
-    --color-pine: #1b3b2b;
-    --color-vermillion: #d94e34;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --color-paper: #f6f2ea;
+    --color-ink: #1c2321;
+    --color-pine: #2f4a3c;
+    --color-moss: #71835c;
+    --color-vermillion: #d9481c;
+    --color-sand: #e4dcc6;
+    --color-deep: #131c17;
 }

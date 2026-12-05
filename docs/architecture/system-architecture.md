@@ -1,6 +1,6 @@
 # System Architecture — Hyaku-meizan Board
 
-**Status:** Current through **Unit 3** (Walking Skeleton + Vue 3 Spike + 100-Mountain Dataset + Open-Meteo Ingestion + Weekend Scoring + Season Curation). Planned components are marked `PLANNED`.
+**Status:** Current through **Unit 4** (Walking Skeleton + Vue 3 Spike + 100-Mountain Dataset + Open-Meteo Ingestion + Weekend Scoring + Season Curation + Board UI + Public JSON API). Planned components are marked `PLANNED`.
 
 ## 1. Overview
 Hyaku-meizan Board is a local-first, single-binary Laravel for Go (`go.laravel.com v0.2.0`) web application backed by PostgreSQL 17 and a Vue 3 + Inertia v3 frontend. It is unhosted and uses zero paid APIs.
@@ -11,10 +11,10 @@ Hyaku-meizan Board is a local-first, single-binary Laravel for Go (`go.laravel.c
 - **Open-Meteo Client (`services/openmeteo/client.go`)**: Batched HTTP client querying `models=jma_seamless` with summit `elevation`, `freezing_level_height`, `wind_speed_700hPa`, and full hourly variables; normalises into `ForecastSnapshot` rows.
 - **Queue & Scheduler (`jobs/refresh_region_batch.go`, `commands/weather_refresh.go`, `commands/schedule.go`)**: `weather:refresh` dispatches one `RefreshRegionBatch` job per region every 3 hours (`0 */3 * * *`, `WithoutOverlapping`). Failed fetches return an error for backoff retry (3 tries) and leave prior snapshots intact.
 - **Weekend Scorer & Season Curation (`services/scoring/scorer.go`, `models/season_window.go`, `models/weekend_score.go`)**: Pure `EvaluateWeekend(snapshot, mountain, season, at)` function scoring Sat–Sun daylight conditions (`good`/`mixed`/`poor` + hard vetoes + season/volcanic overrides), persisted to `weekend_scores` on ingestion and seeded with 100 curated `season_windows`.
-- **Frontend (`resources/js/`, `vite.config.ts`)**: Vue 3 (`@inertiajs/vue3`) compiled with Vite Plus (`vp build`) and Tailwind CSS v4 (`paper` / `pine` / `vermillion` tokens + `Fraunces`).
+- **Board Cache & Public JSON API (`services/board/board.go`, `handlers/api/mountains.go`, `routes/api.go`)**: Caches the 100-peak board DTO (`board:payload:v1`, 3h TTL, invalidated by `RefreshRegionBatch`), shared by `GET /` (Inertia `Board.vue`) and `GET /api/mountains` / `GET /api/mountains/{id}`.
+- **Frontend (`resources/js/`, `vite.config.ts`)**: Vue 3 (`@inertiajs/vue3`) with Travel & Transit tokens (`paper`/`ink`/`pine`/`moss`/`vermillion`/`sand`/`deep`), `Fraunces` + `Plus Jakarta Sans` + `IBM Plex Mono`, client-side filtering/sorting (`boardFilter.ts`), responsive table/cards, and Vitest unit tests.
 
 ## 3. Planned Components (`PLANNED`)
-- **Board Cache & Public JSON API (`Unit 4`)**: Cached 100-peak board DTO (`< 150 KB`, `< 300 ms`), invalidated on ingestion/admin writes; `GET /api/mountains` and `GET /api/mountains/{id}`.
 - **Quest Layer (`Unit 5`)**: `Climb` model + `Ōdaigahara` climb #1 + `QuestProgress` header.
 - **Admin Panel (`Unit 6`)**: Session-authenticated `/admin` routes for Season Windows CRUD, Climbs CRUD, Ingestion status/manual refresh, read-only Mountains list, and embedded **Admin Docs Viewer** (`//go:embed docs`).
 - **Hardening (`Unit 7`)**: API rate limiting, custom error pages, tracing, production-grade `README.md`.

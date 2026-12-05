@@ -1,86 +1,111 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
 
-interface ForecastSnapshot {
-    id: number;
-    fetched_at: string;
-    temp_c: number;
-    wind_speed_ms: number;
-    freezing_level_m: number;
-    weather_code: number;
-}
+import BoardCards from '@/components/BoardCards.vue';
+import BoardFilters from '@/components/BoardFilters.vue';
+import BoardTable from '@/components/BoardTable.vue';
+import QuestProgress from '@/components/QuestProgress.vue';
+import UpdatedAt from '@/components/UpdatedAt.vue';
+import { filterAndSortMountains, type BoardFiltersState, type MountainDTO } from '@/lib/boardFilter';
 
-interface Mountain {
-    id: number;
-    name_en: string;
-    name_ja: string;
-    reading: string;
-    elevation_m: number;
-    prefecture: string;
-    range: string;
-    region: string;
-    latest_snapshot?: ForecastSnapshot;
-}
-
-defineProps<{
+const props = defineProps<{
     title: string;
-    mountains: Mountain[];
+    updated_at: string;
+    stale: boolean;
+    quest_completed: number;
+    mountains: MountainDTO[];
 }>();
+
+const filters = ref<BoardFiltersState>({
+    search: '',
+    region: '',
+    status: '',
+    badge: '',
+    snowOnly: false,
+    sortBy: 'id',
+});
+
+const regions = computed(() => {
+    const set = new Set<string>();
+    for (const m of props.mountains) {
+        if (m.region) set.add(m.region);
+    }
+    return [...set];
+});
+
+const visibleMountains = computed(() => filterAndSortMountains(props.mountains, filters.value));
 </script>
 
 <template>
     <Head :title="title" />
-    <main class="mx-auto min-h-screen max-w-5xl px-6 py-10">
-        <header class="mb-8 border-b border-pine/15 pb-6">
-            <p class="text-xs font-medium tracking-widest text-vermillion uppercase">Nihon Hyaku-meizan</p>
-            <h1 class="mt-1 font-serif text-3xl font-semibold tracking-tight text-pine">
-                {{ title }}
-            </h1>
-            <p class="mt-2 text-sm text-pine/70">
-                Unit 0 walking skeleton — live summit snapshot via Laravel for Go + Vue 3 + Inertia.
-            </p>
-        </header>
+    <div class="min-h-screen bg-paper text-ink">
+        <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+            <header
+                class="mb-6 flex flex-col gap-4 border-b border-sand pb-6 sm:flex-row sm:items-end sm:justify-between"
+            >
+                <div class="flex items-start gap-3">
+                    <svg
+                        aria-hidden="true"
+                        viewBox="0 0 36 24"
+                        class="mt-1 h-7 w-10 shrink-0 text-pine"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M2 22 L13 6 L16 8 L20 8 L23 6 L34 22 Z" />
+                        <path d="M12.5 10.5 L15.5 12 L18 10.5 L20.5 12 L23.5 10.5" class="text-vermillion" />
+                    </svg>
+                    <div>
+                        <p class="font-mono text-xs font-medium tracking-widest text-vermillion uppercase">
+                            Nihon Hyaku-meizan
+                        </p>
+                        <h1 class="mt-0.5 font-serif text-3xl font-semibold tracking-tight text-pine">
+                            {{ title }}
+                        </h1>
+                        <p class="mt-1 text-sm text-ink/70">
+                            Summit weather, transparent weekend signal, and curated season status across all 100 peaks.
+                        </p>
+                    </div>
+                </div>
 
-        <section aria-label="Mountains conditions table">
-            <div class="overflow-x-auto rounded-lg border border-pine/15 bg-white shadow-xs">
-                <table class="w-full text-left text-sm">
-                    <thead class="border-b border-pine/10 bg-pine/5 text-xs uppercase tracking-wider text-pine/70">
-                        <tr>
-                            <th class="px-4 py-3">Peak</th>
-                            <th class="px-4 py-3">Prefecture</th>
-                            <th class="px-4 py-3 text-right">Elevation</th>
-                            <th class="px-4 py-3 text-right">Summit Temp</th>
-                            <th class="px-4 py-3 text-right">Wind</th>
-                            <th class="px-4 py-3 text-right">Freezing Level</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-pine/10">
-                        <tr v-for="mountain in mountains" :key="mountain.id" class="hover:bg-paper/60">
-                            <td class="px-4 py-3">
-                                <div class="font-medium text-pine">{{ mountain.name_en }}</div>
-                                <div class="text-xs text-pine/60">{{ mountain.name_ja }}</div>
-                            </td>
-                            <td class="px-4 py-3 text-pine/80">{{ mountain.prefecture }}</td>
-                            <td class="px-4 py-3 text-right tabular-nums text-pine">{{ mountain.elevation_m }} m</td>
-                            <td class="px-4 py-3 text-right tabular-nums text-pine">
-                                {{
-                                    mountain.latest_snapshot ? `${mountain.latest_snapshot.temp_c.toFixed(1)} °C` : '—'
-                                }}
-                            </td>
-                            <td class="px-4 py-3 text-right tabular-nums text-pine">
-                                {{
-                                    mountain.latest_snapshot
-                                        ? `${mountain.latest_snapshot.wind_speed_ms.toFixed(1)} m/s`
-                                        : '—'
-                                }}
-                            </td>
-                            <td class="px-4 py-3 text-right tabular-nums text-pine">
-                                {{ mountain.latest_snapshot ? `${mountain.latest_snapshot.freezing_level_m} m` : '—' }}
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    </main>
+                <div class="flex flex-col items-start gap-2 sm:items-end">
+                    <QuestProgress :completed="quest_completed" />
+                    <UpdatedAt :updated-at="updated_at" :stale="stale" />
+                </div>
+            </header>
+
+            <BoardFilters
+                v-model="filters"
+                :regions="regions"
+                :showing="visibleMountains.length"
+                :total="mountains.length"
+            />
+
+            <section aria-label="100 Famous Mountains conditions">
+                <BoardTable :mountains="visibleMountains" />
+                <BoardCards :mountains="visibleMountains" />
+            </section>
+
+            <footer
+                class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-sand pt-5 text-xs text-ink/60"
+            >
+                <p>
+                    Weather data by
+                    <a
+                        href="https://open-meteo.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="underline decoration-sand underline-offset-2 hover:text-pine"
+                    >
+                        Open-Meteo.com
+                    </a>
+                    (<span class="font-mono">jma_seamless</span>, CC BY 4.0).
+                </p>
+                <p class="font-mono">Public API: /api/mountains</p>
+            </footer>
+        </main>
+    </div>
 </template>

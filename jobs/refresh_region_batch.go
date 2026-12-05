@@ -12,6 +12,7 @@ import (
 
 	"app/models"
 	"app/services"
+	"app/services/board"
 	"app/services/scoring"
 )
 
@@ -85,5 +86,6 @@ func (j RefreshRegionBatch) Handle(ctx context.Context) error {
 		}
 	}
 
+	_ = board.InvalidateCache(ctx)
 	return nil
 }

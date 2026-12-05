@@ -1,13 +1,13 @@
-# Board JSON API Design (`PLANNED — Unit 4`)
+# Board JSON API Design
 
-**Status:** `PLANNED` (not yet implemented; `routes/api.go` currently serves only the starter `/api/version` endpoint).
+**Status:** Implemented in **Unit 4** (`handlers/api/mountains.go`, `routes/api.go`). Rate limiting (`Unit 7`) is `PLANNED`.
 
 ## 1. Consumers
 - External portfolio reviewers / scripts inspecting the API design.
 - Potential future mobile or widget consumers.
 - Internal reference (note: Inertia `GET /` shares the same underlying cached board DTO).
 
-## 2. Planned Endpoints
+## 2. Implemented Endpoints
 
 ### `GET /api/mountains`
 - **Purpose:** Return all 100 Hyaku-meizan peaks with their latest weather snapshot, computed weekend score + reasons, curated season status, and climb quest status.
