@@ -63,3 +63,7 @@
 - **Unit 3 Tagged:** `unit-3-complete` tagged at merge commit `20f83b9`.
 - **Design Language Rule Merged:** PR #7 (`docs/design-language-rule`) merged into `main` at `2de08c8`.
 - **Unit 4 Unlocked:** Starting **Unit 4 — The Board UI + Public JSON API** on branch `unit/4-board-ui-and-api`.
+
+## 2026-12-05T10:16:59+09:00 — Unit 4 Merged & Unit 5 Unlocked
+- **Unit 4 Merged:** PR #8 (`unit/4-board-ui-and-api`) merged into `main` at `34e1deb`; tagged `unit-4-complete`.
+- **Unit 5 Unlocked:** Starting **Unit 5 — Quest Layer** on branch `unit/5-quest-layer`.
